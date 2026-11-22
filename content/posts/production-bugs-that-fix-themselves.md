@@ -4,6 +4,7 @@ date: 2026-10-20
 draft: false
 content_type: "Build record"
 description: "Production errors in Sirv Studio now become tasks that Sirvant agents fix, test and send for review. 12 fix PRs in three weeks, and every one merged."
+keywords: ["sirvant", "sirv studio", "ai agents", "sentry"]
 featuredImage: "/images/posts/production-bugs-that-fix-themselves.webp"
 image_alt: "A stone bridge over a misty night river, its cracked span glowing with amber threads beside a lantern, a lighthouse beam in the far fog."
 ogImage: "https://www.varyvoda.com/images/posts/production-bugs-that-fix-themselves.jpg"

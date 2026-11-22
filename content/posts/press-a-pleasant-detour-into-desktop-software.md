@@ -5,6 +5,7 @@ lastmod: 2026-09-23
 draft: false
 content_type: "Build record"
 description: "Zed made me want to try GPUI. Press gave me a folder of images to work on. A personal detour into Rust, responsive interfaces and an app still finding its shape."
+keywords: ["press", "rust", "image optimization", "side projects"]
 featuredImage: "/images/posts/press-a-pleasant-detour-into-desktop-software.webp"
 image_alt: "A textured field of blue and grey fragments narrows into a compact cluster of shapes with amber accents."
 ogImage: "https://www.varyvoda.com/images/posts/press-a-pleasant-detour-into-desktop-software.jpg"

@@ -6,6 +6,7 @@ draft: false
 content_type: "Essay"
 page_css: ["two-theories"]
 description: "One programmer writes the code. Another directs agents that write it. The second job is mostly specification, verification and product judgement. It also leaves juniors without an obvious way in."
+keywords: ["ai agents", "career", "software engineering"]
 ogImage: "https://www.varyvoda.com/images/posts/two-theories-of-a-programmer.jpg"
 featuredImage: "/images/posts/two-theories-of-a-programmer.webp"
 image_alt: "A single path of spheres meets an amber hub that connects to many parallel paths."

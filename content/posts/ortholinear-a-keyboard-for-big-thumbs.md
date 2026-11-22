@@ -5,6 +5,7 @@ draft: false
 content_type: "Build record"
 page_css: ["appshots"]
 description: "iOS won't let you resize its keyboard, so I built one you can. Ukrainian and English, straight rows, 72 pt keys and no Full Access. Ten days from first commit to the App Store, then a paid Pro tier a month later."
+keywords: ["ios apps", "keyboard", "side projects"]
 featuredImage: "/images/posts/ortholinear-a-keyboard-for-big-thumbs.webp"
 image_alt: "A straight grid of large blank keycaps recedes into fog, with one key glowing amber in the middle."
 ogImage: "https://www.varyvoda.com/images/posts/ortholinear-a-keyboard-for-big-thumbs.jpg"

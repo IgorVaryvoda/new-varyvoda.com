@@ -5,6 +5,7 @@ lastmod: 2026-09-23
 draft: false
 content_type: "Build record"
 description: "VibeQ accepted an agent's commit and test report as text. The closeout now checks those claims against the actual pull request head."
+keywords: ["vibeq", "ai agents", "code review"]
 featuredImage: "/images/posts/the-tests-passed-on-which-commit.webp"
 image_alt: "Two contrasting panels of checked rows are joined by lines that fragment between them."
 ogImage: "https://www.varyvoda.com/images/posts/the-tests-passed-on-which-commit.jpg"

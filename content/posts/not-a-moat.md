@@ -6,6 +6,7 @@ draft: false
 content_type: "Essay"
 page_css: ["moat"]
 description: "Studio took seven months to build. That made one product question unavoidable: which parts would still be difficult for a competitor to reproduce?"
+keywords: ["sirv studio", "ai agents", "product strategy"]
 ogImage: "https://www.varyvoda.com/images/posts/not-a-moat.jpg"
 featuredImage: "/images/posts/not-a-moat.webp"
 image_alt: "A row of repeated pale panels contrasts with deep irregular layers surrounding an amber core."

@@ -1,6 +1,7 @@
 ---
 title: "Optimizing a Vue/Nuxt site with Sirv"
 description: "How I handled responsive images, lazy loading, CDN delivery, placeholders, and media galleries on Sirv Experts."
+keywords: ["sirv", "image optimization", "nuxt"]
 date: 2023-09-30
 lastmod: 2026-09-23
 url: /experts-nuxt-Sirv/

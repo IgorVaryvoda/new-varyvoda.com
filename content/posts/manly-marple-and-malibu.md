@@ -4,6 +4,7 @@ date: 2026-10-20
 draft: true
 content_type: "Build record"
 description: "Earth Roulette now answers ChatGPT and Claude directly through an MCP server. The first random spin came back in alphabetical order."
+keywords: ["earth roulette", "mcp", "chatgpt"]
 ---
 
 The first time ChatGPT spun Earth Roulette for three destinations, it got Manly, Marple and Malibu. The second time it got Glastonbury, Galtür and Gramado.

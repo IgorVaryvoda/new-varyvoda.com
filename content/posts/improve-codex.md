@@ -4,6 +4,7 @@ date: 2026-07-06
 draft: false
 content_type: "Build record"
 description: "A codebase audit becomes reviewed plans, isolated Codex worktrees and implementation branches that still require a human merge decision."
+keywords: ["codex", "ai agents", "agent skills", "code review"]
 lastmod: 2026-09-23
 featuredImage: "/images/posts/improve-codex.webp"
 image_alt: "Three isolated platforms of blocks pass through separate inspection panels before meeting at one final gate."

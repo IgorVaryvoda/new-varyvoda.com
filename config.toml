@@ -10,6 +10,14 @@ disableKinds = ["taxonomy", "term"]
 
 disqusShortname = "varyvoda"
 
+[related]
+  includeNewer = true
+  threshold = 1
+  toLower = true
+  [[related.indices]]
+    name = "keywords"
+    weight = 100
+
 [outputs]
   home = ["HTML", "RSS", "Markdown"]
   section = ["HTML", "RSS", "Markdown"]

@@ -4,6 +4,7 @@ date: 2026-11-10
 draft: false
 content_type: "Guide"
 description: "\"The iPhone could not be updated. An unknown error occurred (100)\" on a nearly full iPhone stuck in Recovery Mode after an iOS update. How I finished the update on a friend's phone with no backup and kept all the data."
+keywords: ["iphone", "iphone storage", "ios update"]
 featuredImage: "/images/posts/iphone-error-100-full-storage-without-erasing.webp"
 image_alt: "A small wooden boat with a glowing amber lantern waits at closed canal lock gates on a misty night, a line of light in the gap, cleared rubble and a shovel on the quay."
 ogImage: "https://www.varyvoda.com/images/posts/iphone-error-100-full-storage-without-erasing.jpg"

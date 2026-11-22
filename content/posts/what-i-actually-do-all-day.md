@@ -5,6 +5,7 @@ lastmod: 2026-09-23
 draft: false
 content_type: "Essay"
 description: "One Saturday produced 31 pushes across three repositories. This is what I was doing while agents wrote the code."
+keywords: ["ai agents", "codex", "career"]
 featuredImage: "/images/posts/what-i-actually-do-all-day.webp"
 image_alt: "Interwoven painted paths connect symbols for reading, decisions, waiting, redirection and approval."
 ogImage: "https://www.varyvoda.com/images/posts/what-i-actually-do-all-day.jpg"

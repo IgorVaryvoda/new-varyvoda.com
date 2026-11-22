@@ -5,6 +5,7 @@ draft: false
 content_type: "Build record"
 page_css: ["appshots"]
 description: "Phone cleaner apps sell fear and weekly subscriptions. Press for iPhone is now on the App Store: it compresses photos and videos on the device, asks before it deletes anything and charges once."
+keywords: ["press", "ios apps", "image optimization", "iphone storage"]
 featuredImage: "/images/posts/press-for-iphone.webp"
 image_alt: "A loose stack of photo prints and film strips flows into a small, neat block that glows amber."
 ogImage: "https://www.varyvoda.com/images/posts/press-for-iphone.jpg"

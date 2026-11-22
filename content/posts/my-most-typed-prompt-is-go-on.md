@@ -4,6 +4,7 @@ date: 2026-10-07
 draft: false
 content_type: "Build record"
 description: "I mined about 4,300 of my own Codex prompts to decide what a 12-key macro pad should type. \"go on\" won, 269 times."
+keywords: ["codex", "ai agents", "prompts"]
 featuredImage: "/images/posts/my-most-typed-prompt-is-go-on.webp"
 image_alt: "A small macro pad with twelve blue-lit keys and three knobs sits on a dark desk, one key glowing amber."
 ogImage: "https://www.varyvoda.com/images/posts/my-most-typed-prompt-is-go-on.jpg"

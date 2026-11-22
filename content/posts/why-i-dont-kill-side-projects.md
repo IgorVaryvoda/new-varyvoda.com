@@ -4,6 +4,7 @@ date: 2026-08-29
 draft: false
 content_type: "Essay"
 description: "Small software can be worth maintaining even when it never becomes a company."
+keywords: ["side projects", "maintenance"]
 lastmod: 2026-09-23
 featuredImage: "/images/posts/why-i-dont-kill-side-projects.webp"
 image_alt: "Small illuminated forms in glass domes remain connected by fine gold lines as a watering can tends a central sprout."

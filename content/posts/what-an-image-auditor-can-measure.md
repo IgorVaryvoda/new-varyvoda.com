@@ -5,6 +5,7 @@ lastmod: 2026-09-23
 draft: false
 content_type: "Build record"
 description: "Building the ImageGuide extension meant separating a downloaded image from its uses, and measured bytes from estimated savings."
+keywords: ["imageguide", "image optimization", "browser extension"]
 featuredImage: "/images/posts/what-an-image-auditor-can-measure.webp"
 image_alt: "The same blue and amber circle appears at four sizes, each surrounded by fine measurement marks."
 ogImage: "https://www.varyvoda.com/images/posts/what-an-image-auditor-can-measure.jpg"

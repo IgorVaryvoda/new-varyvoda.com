@@ -12,6 +12,9 @@
   {{ if fileExists (printf "static/audio/posts/%s.json" .ContentBaseName) }}{{ $words = printf "/audio/posts/%s.json" .ContentBaseName }}{{ end }}
 {{ end }}
 {{ $desc := .Description | default (.Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160) }}
+{{ $sameAs := slice }}
+{{ range .Site.Params.social }}{{ if hasPrefix .url "https://" }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end }}
+{{ $author := dict "@type" "Person" "name" .Site.Params.author "url" ("about/" | absURL) "sameAs" $sameAs }}
 {{ $article := dict
   "@context" "https://schema.org"
   "@type" "BlogPosting"
@@ -22,8 +25,12 @@
   "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
   "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
   "image" $ogImage
-  "author" (dict "@type" "Person" "name" .Site.Params.author "url" ("about/" | absURL))
+  "inLanguage" .Site.Language.Lang
+  "wordCount" .WordCount
+  "author" $author
+  "publisher" $author
 }}
+{{ with .Params.keywords }}{{ $article = merge $article (dict "keywords" (delimit . ", ")) }}{{ end }}
 <script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
 <article class="article-page article-page--editorial">
   <header class="article-hero{{ with .Params.featuredImage }} article-hero--illustrated{{ end }}">
@@ -85,6 +92,14 @@
       </div>
     </div>
   </section>
+  {{ with first 3 ((where site.RegularPages "Section" "posts").Related .) }}
+    <section class="writing-archive article-related" aria-labelledby="related-title">
+      <div class="writing-archive-inner">
+        <header class="archive-heading writing-archive-heading"><div><p class="eyebrow">Keep reading</p><h2 id="related-title">Related writing</h2></div></header>
+        <ol class="writing-index writing-index-full">{{ range . }}{{ partial "writing-item.html" . }}{{ end }}</ol>
+      </div>
+    </section>
+  {{ end }}
   {{ partial "posts/math.html" . }}
 </article>
 {{/* Migrate old article markup to native lazy loading without rewriting the original posts. */}}

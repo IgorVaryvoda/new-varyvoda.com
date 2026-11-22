@@ -4,6 +4,7 @@ date: 2026-10-20
 draft: false
 content_type: "Build record"
 description: "21 posts, 81 minutes of narration in a clone of my voice, and a player that highlights each word as it's spoken. About $2 of ElevenLabs credits."
+keywords: ["elevenlabs", "narration", "personal website"]
 featuredImage: "/images/posts/the-blog-reads-itself-now.webp"
 image_alt: "An open book on a dark rock by still water, with silver ribbons rising from its pages and one small segment glowing amber."
 ogImage: "https://www.varyvoda.com/images/posts/the-blog-reads-itself-now.jpg"

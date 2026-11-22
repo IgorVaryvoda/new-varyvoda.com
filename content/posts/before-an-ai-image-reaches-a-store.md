@@ -5,6 +5,7 @@ lastmod: 2026-09-23
 draft: false
 content_type: "Field note"
 description: "An AI image can look perfect and still be unsafe to publish. Here is what Studio checks before it writes to a merchant's Shopify store, and what I ask Shopify directly."
+keywords: ["sirv studio", "shopify", "ai images", "e-commerce"]
 featuredImage: "/images/posts/before-an-ai-image-reaches-a-store.webp"
 image_alt: "An amber sphere passes through a checked panel into a stylized storefront, followed by a second inspection."
 ogImage: "https://www.varyvoda.com/images/posts/before-an-ai-image-reaches-a-store.jpg"

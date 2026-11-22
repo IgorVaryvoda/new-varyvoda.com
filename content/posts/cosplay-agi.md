@@ -4,6 +4,7 @@ date: 2026-08-20
 draft: false
 content_type: "Essay"
 description: "One of my agent skills is triggered by 'cosplay AGI'. It started as a joke. Then I noticed it was an accurate name for what I built."
+keywords: ["ai agents", "agent skills", "codex"]
 lastmod: 2026-09-23
 featuredImage: "/images/posts/cosplay-agi.webp"
 image_alt: "A smooth reflective sheet lifts at one corner to reveal an uneven structure of blocks beneath it."

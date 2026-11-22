@@ -5,6 +5,7 @@ lastmod: 2026-09-23
 draft: false
 content_type: "Essay"
 description: "Press is a detour. Studio keeps moving. Needing variety is not the same as being unable to focus."
+keywords: ["press", "sirv studio", "side projects"]
 featuredImage: "/images/posts/i-get-bored-i-still-ship.webp"
 image_alt: "Igor relaxes with a mug at his two-monitor desktop setup, with a split keyboard and the bay outside."
 ogImage: "https://www.varyvoda.com/images/posts/i-get-bored-i-still-ship.jpg"

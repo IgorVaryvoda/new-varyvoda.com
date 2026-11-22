@@ -4,6 +4,7 @@ date: 2026-10-20
 draft: false
 content_type: "Build record"
 description: "Tap the Watch, speak, stop. Omicron's first version took one afternoon. Getting it to ask before my voice leaves the phone took two more passes."
+keywords: ["ios apps", "apple watch", "side projects"]
 featuredImage: "/images/posts/omicron-an-afternoon-then-permission.webp"
 image_alt: "A glowing amber watch dial on wet rocks at dusk, a thin ribbon of light crossing misty water to a half-open lit doorway."
 ogImage: "https://www.varyvoda.com/images/posts/omicron-an-afternoon-then-permission.jpg"

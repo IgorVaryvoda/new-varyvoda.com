@@ -5,6 +5,7 @@ draft: false
 content_type: "Build record"
 page_css: ["appshots"]
 description: "A cozy thread puzzle built from what players hate about its competitors: solver-checked levels, no forced ads and a real cross-stitch chart for every picture. Now on Google Play, three and a half days after the first commit."
+keywords: ["stitch puzzle", "android", "side projects"]
 featuredImage: "/images/posts/stitch-puzzle-reviews-first.webp"
 image_alt: "An embroidery hoop holds a half-unpicked cross-stitch fox, with thread spools and loose amber thread around it."
 ogImage: "https://www.varyvoda.com/images/posts/stitch-puzzle-reviews-first.jpg"

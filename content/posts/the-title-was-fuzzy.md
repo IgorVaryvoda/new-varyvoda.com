@@ -4,6 +4,7 @@ date: 2026-08-28
 draft: false
 content_type: "Essay"
 description: "I spent years coordinating developers, marketers, priorities and execution across internet businesses without a title that explained the job."
+keywords: ["career", "product management"]
 lastmod: 2026-09-23
 featuredImage: "/images/posts/the-title-was-fuzzy.webp"
 image_alt: "Four large textured circular forms connect through fine gold lines to a small amber centre."

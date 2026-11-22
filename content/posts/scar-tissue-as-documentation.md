@@ -5,6 +5,7 @@ lastmod: 2026-09-23
 draft: false
 content_type: "Essay"
 description: "Most rules in my agent skills folder exist because ignoring them already damaged real work."
+keywords: ["agent skills", "ai agents", "codex"]
 featuredImage: "/images/posts/scar-tissue-as-documentation.webp"
 image_alt: "Gold repairs join cracks in a curved slate path leading toward a soft amber light."
 ogImage: "https://www.varyvoda.com/images/posts/scar-tissue-as-documentation.jpg"

@@ -5,6 +5,7 @@ lastmod: 2026-09-23
 draft: false
 content_type: "Guide"
 description: "I checked my 2019 image SEO guide again. The basics still hold, while formats, loading, product data and visual discovery have changed."
+keywords: ["image seo", "image optimization", "e-commerce"]
 featuredImage: "/images/posts/image-seo-2026.webp"
 image_alt: "Four foundation blocks support branching ribbons that connect varied product and image motifs."
 ogImage: "https://www.varyvoda.com/images/posts/image-seo-2026.jpg"
