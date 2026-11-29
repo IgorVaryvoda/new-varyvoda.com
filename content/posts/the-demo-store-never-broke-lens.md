@@ -1,7 +1,7 @@
 ---
 title: "My demo store never broke Lens. Shopify's did in 9 seconds."
 date: 2026-11-29
-draft: false
+draft: true
 content_type: "Build record"
 description: "I asked an agent for new store screenshots of Sirv Lens on a real site. The real site found three bugs in the replay that my own demo store could never show."
 keywords: ["sirv lens", "ai agents", "shopify", "testing"]
