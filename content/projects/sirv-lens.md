@@ -58,7 +58,7 @@ product_summary:
   shipped: "Recording with voice, a replay editor, transcription in the browser, AI-written titles and findings, tracker drafts, an encrypted share link, an evidence ZIP and a Remote MCP server"
   real_use: "My own bug reports for Sirv Studio, filed to VibeQ"
   team: "Igor. Veniamin Krachun built the first version in September 2026."
-  current_state: "Public in both extension stores. Version 0.14.0, with the share link, went to review on 29 November 2026."
+  current_state: "Public in both extension stores. Version 0.14.2, with the share link, went to review on 29 November 2026."
 imperfect: "Firefox gets less: fewer request details, and no screenshots unless you grant access to all sites. Safari is not supported. The default speech model is a 650 MB download. A video file is a WebM of the tab, and only when you turn on Video mode. The store listings are two weeks old, so I have no usage numbers worth quoting."
 highlights:
   - "Extension only: no desktop app, no account"
@@ -83,7 +83,7 @@ Press Stop and Lens opens the recording as a replay of the page, with your words
 - **Edit before it leaves.** Trim and cut, draw on the page, point at an element, add a note and black out anything private.
 - **A title and findings.** Your own AI key, or a local model, writes them from the recording. Without a model you write the title yourself.
 - **A draft in your tracker.** Linear, GitHub Issues, Jira Cloud, Basecamp or VibeQ.
-- **A share link.** Anybody opens the replay, the steps and the failed requests in a browser, with nothing to install. Lens encrypts the review in your browser and the key stays in the link.
+- **A share link.** Anybody opens the replay with your voice, the steps and the failed requests in a browser, with nothing to install. Lens encrypts the review in your browser and the key stays in the link.
 - **An evidence ZIP.** The report, a Playwright test that repeats your steps, the network log as a HAR, the screenshots and the replay.
 - **A video when the page needs one.** Video mode records the tab as a WebM, for pages with canvas, WebGL or video that a DOM replay cannot show.
 - **A record for agents.** Claude Code, Codex and Cursor read reviewed recordings over MCP.
@@ -149,7 +149,7 @@ Lens is one Manifest V3 extension, built with WXT and React.
 - **The engine** is the store and everything around it: IndexedDB, the export, speech and the AI calls. Pages call it directly. There is no other process.
 - **Speech** runs in the browser: NVIDIA Parakeet TDT by default, or Whisper. A cloud service with your own key also works.
 - **The Remote MCP server** is a Cloudflare Worker. It keeps a synced review in KV for 90 days under a hash of your token.
-- **A share link** is the review, encrypted in the browser with AES-256-GCM. The same Worker keeps the bytes for 30 days. The key sits after the `#` of the link, and a browser never sends that part to a server.
+- **A share link** is the review, encrypted in the browser with AES-256-GCM. The same Worker keeps the bytes for 30 days. The key sits after the `#` of the link, and a browser never sends that part to a server. The link carries copies of the page's pictures, fonts and style sheets, so the page that opens it asks the recorded site for nothing.
 
 | Browser | Level | Why |
 |---|---|---|
