@@ -55,10 +55,10 @@ proof:
     label: "Read-only access to reviewed recordings for coding agents"
 product_summary:
   problem: "A bug report loses the steps, the failed request and the moment it happened on the way from the tester to whoever fixes it"
-  shipped: "Recording with voice, a replay editor, transcription in the browser, AI-written titles and findings, tracker drafts, an evidence ZIP and a Remote MCP server"
+  shipped: "Recording with voice, a replay editor, transcription in the browser, AI-written titles and findings, tracker drafts, an encrypted share link, an evidence ZIP and a Remote MCP server"
   real_use: "My own bug reports for Sirv Studio, filed to VibeQ"
   team: "Igor. Veniamin Krachun built the first version in September 2026."
-  current_state: "Public in both extension stores. Version 0.13.10 went to review on 29 November 2026."
+  current_state: "Public in both extension stores. Version 0.14.0, with the share link, went to review on 29 November 2026."
 imperfect: "Firefox gets less: fewer request details, and no screenshots unless you grant access to all sites. Safari is not supported. The default speech model is a 650 MB download. A video file is a WebM of the tab, and only when you turn on Video mode. The store listings are two weeks old, so I have no usage numbers worth quoting."
 highlights:
   - "Extension only: no desktop app, no account"
@@ -83,6 +83,7 @@ Press Stop and Lens opens the recording as a replay of the page, with your words
 - **Edit before it leaves.** Trim and cut, draw on the page, point at an element, add a note and black out anything private.
 - **A title and findings.** Your own AI key, or a local model, writes them from the recording. Without a model you write the title yourself.
 - **A draft in your tracker.** Linear, GitHub Issues, Jira Cloud, Basecamp or VibeQ.
+- **A share link.** Anybody opens the replay, the steps and the failed requests in a browser, with nothing to install. Lens encrypts the review in your browser and the key stays in the link.
 - **An evidence ZIP.** The report, a Playwright test that repeats your steps, the network log as a HAR, the screenshots and the replay.
 - **A video when the page needs one.** Video mode records the tab as a WebM, for pages with canvas, WebGL or video that a DOM replay cannot show.
 - **A record for agents.** Claude Code, Codex and Cursor read reviewed recordings over MCP.
@@ -148,6 +149,7 @@ Lens is one Manifest V3 extension, built with WXT and React.
 - **The engine** is the store and everything around it: IndexedDB, the export, speech and the AI calls. Pages call it directly. There is no other process.
 - **Speech** runs in the browser: NVIDIA Parakeet TDT by default, or Whisper. A cloud service with your own key also works.
 - **The Remote MCP server** is a Cloudflare Worker. It keeps a synced review in KV for 90 days under a hash of your token.
+- **A share link** is the review, encrypted in the browser with AES-256-GCM. The same Worker keeps the bytes for 30 days. The key sits after the `#` of the link, and a browser never sends that part to a server.
 
 | Browser | Level | Why |
 |---|---|---|
@@ -190,6 +192,7 @@ On 14 November I started a rebuild. It had a Rust daemon, a native messaging shi
     <li><time>Nov 20</time><div><b>Basecamp drafts and evidence ZIPs</b><span>Review focuses on the report. A draft carries its evidence with it.</span></div></li>
     <li><time>Nov 27</time><div><b>0.13: the extension does everything</b><span>The engine moves into the browser, with Parakeet and Whisper, your own AI key and Remote MCP.</span></div></li>
     <li><time>Nov 29</time><div><b>The Rust code leaves the repository</b><span>182 files and 35,728 lines. The same day a real store finds three bugs in the replay.</span></div></li>
+    <li><time>Nov 29</time><div><b>0.14: a share link</b><span>A review opens in any browser. It is encrypted before it leaves and the key stays in the link.</span></div></li>
   </ol>
   <figcaption>Every date is a commit date in the repository.</figcaption>
 </figure>
@@ -225,8 +228,9 @@ A bug recorder sees everything on the page. Lens is built so that most of it nev
 - **You choose the sites.** Lens reads a site only after you allow it, one site at a time. Everywhere else it does nothing.
 - **Secrets are left out.** Passwords, card numbers and private fields are masked. Cookies, request headers and tokens are never recorded.
 - **Your voice stays local.** The speech model runs in your browser, unless you choose a cloud service with your own key.
-- **Recordings stay in the browser** until you file, export or sync a review.
-- **No analytics and no tracking.** Lens sends data only where you choose: your tracker, your AI provider, your MCP endpoint.
+- **Recordings stay in the browser** until you file, export, share or sync a review.
+- **A share link is encrypted.** The key stays in the link, so the Lens server stores a file it cannot read.
+- **No analytics and no tracking.** Lens sends data only where you choose: your tracker, your AI provider, a share link or your MCP endpoint.
 
 The [privacy policy](https://lens.sirv.studio/privacy) and the reason for [each permission](https://lens.sirv.studio/permissions) are on the product site.
 
