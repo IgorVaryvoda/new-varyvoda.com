@@ -58,8 +58,8 @@ product_summary:
   shipped: "Recording with voice, a replay editor, transcription in the browser, AI-written titles and findings, tracker drafts, an encrypted share link, an evidence ZIP and a Remote MCP server"
   real_use: "My own bug reports for Sirv Studio, filed to VibeQ"
   team: "Igor. Veniamin Krachun built the first version in September 2026."
-  current_state: "Public in both extension stores. The share link is live for Firefox since version 0.14.2 and in review for Chrome."
-imperfect: "Firefox gets less: fewer request details, and no screenshots unless you grant access to all sites. Safari is not supported. The default speech model is a 650 MB download. A video file is a WebM of the tab, and only when you turn on Video mode. The store listings are two weeks old, so I have no usage numbers worth quoting."
+  current_state: "Public in both extension stores. Version 0.15.0, with a new design of every screen, went to review for Firefox on 29 November 2026. The share link is live for Firefox and in review for Chrome."
+imperfect: "Firefox gets less: fewer request details, and no screenshots unless you grant access to all sites. Safari is not supported. The default speech model is a 650 MB download. A video file is a WebM of the tab, and only when you turn on "Record tab video". The store listings are two weeks old, so I have no usage numbers worth quoting."
 highlights:
   - "Extension only: no desktop app, no account"
   - "Voice written down in the browser"
@@ -85,7 +85,7 @@ Press Stop and Lens opens the recording as a replay of the page, with your words
 - **A draft in your tracker.** Linear, GitHub Issues, Jira Cloud, Basecamp or VibeQ.
 - **A share link.** Anybody opens the replay with your voice, the steps and the failed requests in a browser, with nothing to install. Lens encrypts the review in your browser and the key stays in the link.
 - **An evidence ZIP.** The report, a Playwright test that repeats your steps, the network log as a HAR, the screenshots and the replay.
-- **A video when the page needs one.** Video mode records the tab as a WebM, for pages with canvas, WebGL or video that a DOM replay cannot show.
+- **A video when the page needs one.** "Record tab video" records the tab as a WebM, for pages with canvas, WebGL or video that a DOM replay cannot show.
 - **A record for agents.** Claude Code, Codex and Cursor read reviewed recordings over MCP.
 
 It is a browser extension and nothing else. There is no desktop app to install and no account. It's free.
@@ -193,6 +193,7 @@ On 14 November I started a rebuild. It had a Rust daemon, a native messaging shi
     <li><time>Nov 27</time><div><b>0.13: the extension does everything</b><span>The engine moves into the browser, with Parakeet and Whisper, your own AI key and Remote MCP.</span></div></li>
     <li><time>Nov 29</time><div><b>The Rust code leaves the repository</b><span>182 files and 35,728 lines. The same day a real store finds three bugs in the replay.</span></div></li>
     <li><time>Nov 29</time><div><b>0.14: a share link</b><span>A review opens in any browser. It is encrypted before it leaves and the key stays in the link.</span></div></li>
+    <li><time>Nov 29</time><div><b>0.15: a new design of every screen</b><span>One button starts a recording. The panel shows the voice level, the last step and the failed requests while it records.</span></div></li>
   </ol>
   <figcaption>Every date is a commit date in the repository.</figcaption>
 </figure>
@@ -203,7 +204,7 @@ None of that was the product. It was the price of asking people to install a sec
 
 So in 0.13 the extension took over all of it. The store moved to IndexedDB. Speech moved to models that run in the browser. The local MCP server became a remote one. On 29 November I deleted the Rust code from the repository. It stays readable in the git history.
 
-What I lost: the desktop app could turn any replay into an MP4 file. The extension records the tab as a WebM instead, and only when Video mode is on. Firefox without access to all sites now saves a recording with no screenshot. Both are written down as open items.
+What I lost: the desktop app could turn any replay into an MP4 file. The extension records the tab as a WebM instead, and only when "Record tab video" is on. Firefox without access to all sites now saves a recording with no screenshot. Both are written down as open items.
 
 ## A real store broke it in 9 seconds
 
@@ -236,7 +237,7 @@ The [privacy policy](https://lens.sirv.studio/privacy) and the reason for [each 
 
 ## Try it
 
-Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/sirv-lens/lihjnfpbomppjmdlnchkookggmefanbg) for Chrome, Edge and Brave, or from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/sirv-lens/). Open the side panel on a site you test, choose "Collect evidence on this site" and press Record.
+Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/sirv-lens/lihjnfpbomppjmdlnchkookggmefanbg) for Chrome, Edge and Brave, or from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/sirv-lens/). Open the side panel on a site you test, and press "Record this site".
 
 The source is [on GitHub](https://github.com/sirv/native-browser-lens), with the same packages and their SHA-256 sums under Releases.
 
