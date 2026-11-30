@@ -58,7 +58,7 @@ product_summary:
   shipped: "Recording with voice, a replay editor, transcription in the browser, AI-written titles and findings, tracker drafts, an encrypted share link, an evidence ZIP and a Remote MCP server"
   real_use: "My own bug reports for Sirv Studio, filed to VibeQ"
   team: "Igor. Veniamin Krachun built the first version in September 2026."
-  current_state: "Public in both extension stores, with the share link. Version 0.15.0, a new design of every screen, went to review in both stores on 29 and 30 November 2026."
+  current_state: "Public in both extension stores, with the share link. Version 0.15.0, a new design of every screen, is public in both stores. Version 0.16.0, with Instant replay, went to review in both stores on 30 November 2026."
 imperfect: "Firefox gets less: fewer request details, and no screenshots unless you grant access to all sites. Safari is not supported. The default speech model is a 650 MB download. A video file is a WebM of the tab, and only when you turn on "Record tab video". The store listings are two weeks old, so I have no usage numbers worth quoting."
 highlights:
   - "Extension only: no desktop app, no account"
@@ -194,6 +194,7 @@ On 14 November I started a rebuild. It had a Rust daemon, a native messaging shi
     <li><time>Nov 29</time><div><b>The Rust code leaves the repository</b><span>182 files and 35,728 lines. The same day a real store finds three bugs in the replay.</span></div></li>
     <li><time>Nov 29</time><div><b>0.14: a share link</b><span>A review opens in any browser. It is encrypted before it leaves and the key stays in the link.</span></div></li>
     <li><time>Nov 29</time><div><b>0.15: a new design of every screen</b><span>One button starts a recording. The panel shows the voice level, the last step and the failed requests while it records.</span></div></li>
+    <li><time>Nov 30</time><div><b>0.16: Instant replay</b><span>Lens watches a site after its first recording. One button saves a problem after it happened.</span></div></li>
   </ol>
   <figcaption>Every date is a commit date in the repository.</figcaption>
 </figure>
