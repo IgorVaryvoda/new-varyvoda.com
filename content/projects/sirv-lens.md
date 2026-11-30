@@ -58,7 +58,7 @@ product_summary:
   shipped: "Recording with voice, a replay editor, transcription in the browser, AI-written titles and findings, tracker drafts, an encrypted share link, an evidence ZIP and a Remote MCP server"
   real_use: "My own bug reports for Sirv Studio, filed to VibeQ"
   team: "Igor. Veniamin Krachun built the first version in September 2026."
-  current_state: "Public in both extension stores. Version 0.15.0, with a new design of every screen, went to review for Firefox on 29 November 2026. The share link is live for Firefox and in review for Chrome."
+  current_state: "Public in both extension stores, with the share link. Version 0.15.0, a new design of every screen, went to review in both stores on 29 and 30 November 2026."
 imperfect: "Firefox gets less: fewer request details, and no screenshots unless you grant access to all sites. Safari is not supported. The default speech model is a 650 MB download. A video file is a WebM of the tab, and only when you turn on "Record tab video". The store listings are two weeks old, so I have no usage numbers worth quoting."
 highlights:
   - "Extension only: no desktop app, no account"
