@@ -358,6 +358,24 @@ So we engineered the gates like production code, without weakening a single chec
     </div>
     <div class="qa-compare-row">
       <div class="qa-compare-title">
+        <b>Bug Hunter pattern clustering</b>
+        <span class="qa-compare-delta">3x coverage · 257 → 780 / 1,251 patterns</span>
+      </div>
+      <div class="qa-compare-pair">
+        <div class="qa-compare-line">
+          <span class="qa-compare-tag">Before</span>
+          <span class="qa-bar-track"><span class="qa-bar-fill is-amber" style="width:21%"></span></span>
+          <span class="qa-compare-num">20.5%</span>
+        </div>
+        <div class="qa-compare-line">
+          <span class="qa-compare-tag">After</span>
+          <span class="qa-bar-track"><span class="qa-bar-fill is-green" style="width:62%"></span></span>
+          <span class="qa-compare-num">62.4%</span>
+        </div>
+      </div>
+    </div>
+    <div class="qa-compare-row">
+      <div class="qa-compare-title">
         <b>Nightly E2E critical-pack pager noise</b>
         <span class="qa-compare-delta">14 pages for 6 events → 5 pages in 28 mornings</span>
       </div>
@@ -392,9 +410,16 @@ You do not need VibeQ, a 7-lens ontology, or a spare CI server to get 80% of thi
   </ol>
 </div>
 
-## What still leaks
+## What broke the moment I wrote those numbers down (and what still leaks)
 
-I am not going to pretend this is finished. The numbers tell the truth: only **32.5%** of our bug-fix commits have a retro row so far, **396 of 468** retros are still waiting to be grouped into formal classes, only **19.9%** of Bug Hunter patterns cluster cleanly into the 12 systemic families, and **17 bugs** slipped past checks we already wrote.
+Writing the honest numbers for this post immediately embarrassed me into fixing four of them the same morning:
+
+- **Bug Hunter clustering jumped 3x (`20.5% → 62.4%`).** Expanding our root-cause signatures to 19 specific families and fixing a Jaccard seed bottleneck lifted clustered patterns from 257 to 780 out of 1,251 without adding catch-all buckets.
+- **Five dead review checks got deleted (`26 → 21`).** They had fired 189 times combined with zero findings because `oxlint` or Playwright already caught them. Worse, our atomic-claim check had a 55-file hardcoded allowlist that fired 93 times with zero findings and missed 4 recurrences in unlisted files; replacing it with content triggers for unfenced state writes caught all 6 historical incidents.
+- **Unclassified retros dropped (`396 → 310`), and active bug classes grew (`11 → 20`).** We separated test/tooling noise (`missed_by: none`) from real product retros, re-tagged 13 mislabelled sweep commits that had inflated false recurrences (8 → 0 on that class), and unblocked the dual-ended retro harvester.
+- **Our own linter caught us on landing.** Even that cleanup PR failed `oxlint` on `landmines-testing(no-fixed-sleep)` inside the gate's own test file, forcing us to replace four old `setTimeout` sleeps with `fs.watch` and PID liveness checks before it could merge.
+
+Plenty still leaks. Only **32.4%** of bug-fix commits have a retro row so far, **310** retros are still waiting to be grouped into classes, and **29** recurrences across the expanded 20 classes keep proving that a check is only as good as the next commit that tests it.
 
 Still, the shift in day-to-day work is night and day. Before this loop, shipping fast with coding agents felt like mopping the floor while the tap stayed wide open.
 
