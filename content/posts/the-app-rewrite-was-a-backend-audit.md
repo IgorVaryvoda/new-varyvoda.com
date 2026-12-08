@@ -6,6 +6,9 @@ content_type: "Build record"
 page_css: ["appshots"]
 description: "Earth Roulette's iOS app was a webview wrapper. Rebuilding it in SwiftUI meant calling every API directly, and that is how I found faults the website had been living with for months."
 keywords: ["earth roulette", "ios apps", "swiftui"]
+featuredImage: "/images/posts/the-app-rewrite-was-a-backend-audit.webp"
+image_alt: "A weathered wooden boat hull resting on timber supports on a wet stone breakwater at night, missing side planks revealing its ribs illuminated from within by a warm amber lantern."
+ogImage: "https://www.varyvoda.com/images/posts/the-app-rewrite-was-a-backend-audit.jpg"
 ---
 
 Earth Roulette's iOS app used to be a WKWebView pointed at the website. It worked, in the sense that it loaded. It was not an app.

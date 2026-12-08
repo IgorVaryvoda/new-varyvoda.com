@@ -6,7 +6,9 @@ content_type: "Guide"
 page_css: ["qa-loop"]
 description: "Turn a 10-second browser recording with your voice into a bug report developers and AI coding agents can reproduce, with Instant replay and encrypted links."
 keywords: ["sirv lens", "bug reporting", "bug recorder", "chrome extension", "firefox", "qa", "claude code", "cursor", "codex", "ai agents"]
-ogImage: "https://www.varyvoda.com/images/lens/sirv-lens-og.png"
+featuredImage: "/images/posts/report-browser-bugs-with-your-voice-in-10-seconds.webp"
+image_alt: "A weathered brass harbor lantern on a dark stone sea wall casting a focused warm amber-gold cone of light onto dark rippling water in a misty coastal night bay."
+ogImage: "https://www.varyvoda.com/images/posts/report-browser-bugs-with-your-voice-in-10-seconds.jpg"
 ---
 
 "The checkout button is broken."

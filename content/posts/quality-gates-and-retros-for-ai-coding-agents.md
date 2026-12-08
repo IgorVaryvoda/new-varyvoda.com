@@ -21,7 +21,7 @@ When coding agents ship dozens of PRs a week, fixing a bug stops being the hard 
 
 Earlier I tried [writing every incident down as a rule in `CLAUDE.md`](/posts/scar-tissue-as-documentation/). That helps until the session gets long and the model skips paragraph 14.
 
-So [Veniamin Krachun](https://www.linkedin.com/in/veniamin-krachun/) and I stopped writing longer prompts and built a closed quality loop across Sirv Studio and [VibeQ](/projects/vibeq/). We logged **468 bug retros**, deleted **163,900 lines of low-signal AI tests**, replaced them with **TanStack Oracles** (which caught **66 real bugs** on the first wave), mapped the whole product with **Veniamin's Quality Ontology**, turned recurring failures into **40+ `oxlint` rules**, and cut our heaviest gate's RAM from **3,035 MB to 574 MB**.
+So [Veniamin Krachun](https://www.linkedin.com/in/veniamin-krachun/) and I stopped writing longer prompts and built a closed quality loop across Sirv Studio and [VibeQ](/projects/vibeq/). We logged **468 bug retros**, deleted **163,900 lines of low-signal AI tests**, replaced them with **TanStack Oracles** (which caught **66 real bugs** on the first wave), mapped the whole product with **Veniamin's Quality Ontology**, rewrote [2,323 files onto Effect 4 and 284 XState v5 machines](/posts/rewriting-a-production-app-onto-effect-4-and-xstate/), turned recurring failures into **40+ `oxlint` rules**, and cut our heaviest gate's RAM from **3,035 MB to 574 MB**.
 
 Here is how the loop works, the real numbers behind it, and the four pieces you can steal for your own repo in an afternoon.
 
@@ -302,7 +302,7 @@ Every time a bug class repeats, we move it up the ladder from prose into **40 cu
   <div class="qa-card">
     <span class="qa-card-tag">Error &amp; state spine</span>
     <h3>Hold Effect 4 &amp; XState lines</h3>
-    <p>Enforces zero floating Effects, zero blanket error swallows, zero transaction escapes, zero <code>fetch</code> or <code>setState</code> inside <code>useEffect</code>, and ratchets legacy type assertions down to zero.</p>
+    <p>Backs our massive <b>2,323-file Effect 4</b> and <b>284-machine XState v5</b> (+ 80 <code>@xstate/store</code>) rewrite across 1,228 commits: zero floating Effects, zero blanket swallows, zero transaction escapes, and zero <code>fetch</code> or <code>setState</code> inside <code>useEffect</code>. <a href="/posts/rewriting-a-production-app-onto-effect-4-and-xstate/">Read the full rewrite story →</a></p>
   </div>
 </div>
 

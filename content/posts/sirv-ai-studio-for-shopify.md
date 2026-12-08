@@ -6,7 +6,9 @@ content_type: "Guide"
 page_css: ["qa-loop"]
 description: "Sirv AI Studio is on the Shopify App Store: find low-res photos and missing alt text, batch-fix with AI, approve drafts before publish, and restore originals."
 keywords: ["shopify", "shopify app", "product photography", "ai product photos", "shopify alt text", "sirv studio", "ecommerce", "catalog management"]
-ogImage: "https://www.varyvoda.com/images/shopify/sirv-studio-shopify-og.jpg"
+featuredImage: "/images/posts/sirv-ai-studio-for-shopify.webp"
+image_alt: "A weathered stone harbor warehouse quay beside dark calm water at night, one arched window glowing in warm amber-gold light over wooden crates and ceramic vessels inside."
+ogImage: "https://www.varyvoda.com/images/posts/sirv-ai-studio-for-shopify.jpg"
 ---
 
 Open any Shopify store with more than fifty products and look closely at page three of its catalog.
