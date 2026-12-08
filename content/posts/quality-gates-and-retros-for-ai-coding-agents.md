@@ -44,7 +44,7 @@ Here is how the loop works, the real numbers behind it, and the four pieces you 
     <li>
       <span class="qa-loop-num">03</span>
       <b>Quality Ontology</b>
-      <span>Veniamin's 7-lens graph spots systemic clusters and QA fleet rot.</span>
+      <span>Veniamin's 7-lens graph joins live retros, spots systemic clusters, and dispatches scoped Sirvant fleet work straight from the map.</span>
     </li>
     <li class="is-amber">
       <span class="qa-loop-num">04</span>
@@ -170,6 +170,8 @@ A retro ledger tells you why *one* commit failed. It will not tell you that your
 
 That is why **Veniamin Krachun conceived and built the Quality Ontology**. Both the idea and the implementation are his across both repos: the compact snapshot and R2 forensics publishers in Sirv Studio, a regex-free `owner_map` that assigns every one of our **19,896 tracked files** to a product module inside a 256 KB snapshot cap, and the live API, MCP tools, 3-layer zoom UI (**Modules → Areas → Patterns**), Living Ontology SVG constellation, and deterministic **8-lever What-If simulator** inside VibeQ.
 
+In early December he closed the last gap in that UI: the **live retro ledger now joins directly into the Quality Ontology** (attributing every escaped bug to its owning module via `owner_map`), and `/qa/ontology` stopped being read-only. You can inspect a red cluster and **dispatch hardened, scoped Sirvant fleet work orders straight from the map**.
+
 Instead of seven disconnected dashboards, one graph fuses seven QA lenses (`visual`, `perf`, `a11y`, `org_scoping`, `test_prune`, `qa_manager`, and `bug_hunter`) into one map where clean modules stay quiet and real clusters glow:
 
 <figure class="qa-visual" aria-labelledby="qa-ontology-title">
@@ -261,9 +263,15 @@ Sirv Studio now runs **14 oracle suites (1,605+ oracle tests)**. In Wave 3 alone
         <td><b>SQL compilers &amp; imports</b></td>
         <td>Unescaped <code>LIKE</code> wildcards across all 3 SQL compilers, synthetic group <code>AND → OR</code> collisions, XML shipping-price overwrites, and CSV delimiter-quote / path-traversal holes.</td>
       </tr>
+      <tr>
+        <td><b>Planted-fault audits (R3)</b></td>
+        <td>Planting real faults on purpose caught <b>10 uncaught billing faults</b> (zero-length proration, refund/clawback math, renewal caps), led us to prove tenant RLS read/write rules on <b>31 more tables</b>, and added <b>6 browser checks</b> for UI bugs page tests missed.</td>
+      </tr>
     </tbody>
   </table>
 </div>
+
+Planted-fault testing turned out to be the sharpest companion to oracles: if you plant a real bug (like dropping a sign-in query string or miscalculating a partial refund) and the whole suite stays green, you know your test is decoration. Every test we added from that pass was proven to fail with the fault planted and pass on clean code.
 
 Each oracle declares an `owns` list of source files, so our gate runs every oracle that owns a changed file even across multi-hop imports, seeded deterministically from the git tree hash (`ORACLE_SEED`) so the same tree is reproducible and cacheable while every new tree explores a fresh seed.
 
@@ -367,7 +375,7 @@ So we engineered the gates like production code, without weakening a single chec
       </div>
     </div>
   </div>
-  <figcaption>On top of the memory cuts: <code>--threads=1</code> in low-RAM containers shaved another 150 MB off test typechecking, a persistent warm worktree slot plus exact <code>HEAD^{tree}</code> step caching stopped redundant pre-push worktrees, ~290 pure-Node tests moved out of <code>happy-dom</code>, and heavy Storybook/test runs can offload over SSH to our CI box (polling every 1.5s and instantly preempting itself if real CI starts).</figcaption>
+  <figcaption>On top of the memory cuts: <code>--threads=1</code> in low-RAM containers shaved another 150 MB off test typechecking, a persistent warm worktree slot plus exact <code>HEAD^{tree}</code> step caching stopped redundant pre-push worktrees, ~290 pure-Node tests moved out of <code>happy-dom</code>, scoped Hetzner CI build keys killed ~50s cold rebuilds on unrelated script edits, AST URL filtering stopped interpolated paths like <code>/api/share/${token}/assets</code> from falsely triggering unrelated E2E specs, and heavy Storybook/test runs can offload over SSH to our CI box (polling every 1.5s and instantly preempting itself if real CI starts).</figcaption>
 </figure>
 
 ## What you can steal this afternoon
