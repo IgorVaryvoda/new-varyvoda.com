@@ -89,6 +89,6 @@ Excluding `thumbs.sirv.studio`, the configured thumbnail CDN origin, and `/api/*
 
 Getting a React grid from 155ms to under 8ms had almost nothing to do with rewriting the app in a different framework. It came from measuring real production builds, removing accidental full-page style invalidation and synchronous scrollbar reflows, keeping DOM slot order stable, and decoding the exact image URL the browser actually paints.
 
-And every optimization that reuses state across time or across DOM nodes (IndexedDB caches, recycled row slots, hidden `<Activity>` trees, compositor layer tricks) needs a matching correctness test right beside the benchmark. Speed without isolation is just a faster way to show the wrong row.
+And every optimization that reuses state across time or across DOM nodes (IndexedDB caches, recycled row slots, hidden `<Activity>` trees, compositor layer tricks) needs a matching correctness test right beside the benchmark. We backed the virtualizer itself with a `@tanstack/oracles` property suite (`datagrid-virtualization.oracle.test.ts`), which caught stale virtual column bounds, range-extractor corner cases, and sparse marquee bugs that hand-written examples missed. Speed without isolation is just a faster way to show the wrong row.
 
 [Sirv Studio](/projects/sirv-studio/) · [Quality gates, bug retros, and a Quality Ontology for AI coding agents](/posts/quality-gates-and-retros-for-ai-coding-agents/)

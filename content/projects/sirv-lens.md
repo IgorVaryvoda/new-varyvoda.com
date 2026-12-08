@@ -5,7 +5,6 @@ lastmod: 2026-12-08
 draft: false
 atmosphere: true
 page_css: ["studio"]
-aliases: ["/posts/the-demo-store-never-broke-lens/"]
 project_url: "https://lens.sirv.studio"
 github_url: "https://github.com/sirv/native-browser-lens"
 image: "/images/lens/lens-replay.webp"
