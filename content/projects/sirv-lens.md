@@ -1,7 +1,7 @@
 ---
 title: "Sirv Lens"
 date: 2026-11-14
-lastmod: 2026-11-29
+lastmod: 2026-12-08
 draft: false
 atmosphere: true
 page_css: ["studio"]
@@ -45,8 +45,8 @@ tech_stack: ["WXT", "React", "rrweb", "IndexedDB", "Parakeet", "Whisper", "Cloud
 role: "Builder of the current product, with AI-assisted development"
 stewardship:
   state: "evolving"
-  note: "Two weeks into the rebuild. I change it every time a real recording shows a gap."
-last_tended: "2026-11-29"
+  note: "Three weeks into the rebuild. I change it every time a real recording shows a gap."
+last_tended: "2026-12-08"
 feedback_url: "https://github.com/sirv/native-browser-lens/issues"
 proof:
   - value: "2 stores"
@@ -55,13 +55,14 @@ proof:
     label: "Read-only access to reviewed recordings for coding agents"
 product_summary:
   problem: "A bug report loses the steps, the failed request and the moment it happened on the way from the tester to whoever fixes it"
-  shipped: "Recording with voice, a replay editor, transcription in the browser, AI-written titles and findings, tracker drafts, an encrypted share link, an evidence ZIP and a Remote MCP server"
+  shipped: "Recording with voice, Instant replay, a replay editor, transcription in the browser, AI-written titles and findings, tracker drafts, an encrypted share link, an evidence ZIP and a Remote MCP server"
   real_use: "My own bug reports for Sirv Studio, filed to VibeQ"
   team: "Igor. Veniamin Krachun built the first version in September 2026."
-  current_state: "Public in both extension stores, with the share link. Version 0.15.0, a new design of every screen, is public in both stores. Version 0.16.0, with Instant replay, went to review in both stores on 30 November 2026."
-imperfect: "Firefox gets less: fewer request details, and no screenshots unless you grant access to all sites. Safari is not supported. The default speech model is a 650 MB download. A video file is a WebM of the tab, and only when you turn on "Record tab video". The store listings are two weeks old, so I have no usage numbers worth quoting."
+  current_state: "Version 0.16.1 is public in both extension stores, with the new design, Instant replay, encrypted share links, Firefox console and CSP error capture, and tab video attachments for Basecamp and VibeQ."
+imperfect: "Firefox still gets fewer request details and no screenshots unless you grant access to all sites, though 0.16.1 captures page console and CSP errors. Safari is not supported. The default speech model is a 650 MB download. A video file is a WebM of the tab, and only when you turn on 'Record tab video'. The store listings are three weeks old, so I have no usage numbers worth quoting."
 highlights:
   - "Extension only: no desktop app, no account"
+  - "Instant replay for bugs you didn't record"
   - "Voice written down in the browser"
   - "Read-only Remote MCP for coding agents"
   - "Evidence ZIP with a Playwright test and a HAR"
@@ -74,18 +75,19 @@ weight: 2
 
 Lens records the answer while the tester still has it. You open the side panel on the site you test, press Record and talk. Lens keeps every click, key and page change, the network and the console, and your voice.
 
-<img src="/images/lens/lens-record.webp" alt="The Lens side panel beside a store's cart, eight seconds into a recording, with the discount code WINTER20 typed in" width="1802" height="1280" loading="lazy" decoding="async"/>
+<img src="/images/lens/lens-record.webp" alt="The Lens side panel beside a store's cart, seven seconds into a recording, showing the voice level, the last step, and the Mark and Stop and open buttons with the discount code WINTER20 typed in" width="1802" height="1280" loading="lazy" decoding="async"/>
 
-*Eight seconds into a recording. The panel sits beside the page and stays out of the way.*
+*Seven seconds into a recording. The panel sits beside the page and shows the voice level, the last step and failed requests while it records.*
 
 Press Stop and Lens opens the recording as a replay of the page, with your words next to the steps and the errors of the same second.
 
+- **Instant replay.** After the first recording on a site, Lens watches its tabs in memory for ten minutes. Press Instant replay (`Alt+Shift+S`) to save a bug after it happened, even if you were not recording.
 - **Edit before it leaves.** Trim and cut, draw on the page, point at an element, add a note and black out anything private.
 - **A title and findings.** Your own AI key, or a local model, writes them from the recording. Without a model you write the title yourself.
 - **A draft in your tracker.** Linear, GitHub Issues, Jira Cloud, Basecamp or VibeQ.
 - **A share link.** Anybody opens the replay with your voice, the steps and the failed requests in a browser, with nothing to install. Lens encrypts the review in your browser and the key stays in the link.
 - **An evidence ZIP.** The report, a Playwright test that repeats your steps, the network log as a HAR, the screenshots and the replay.
-- **A video when the page needs one.** "Record tab video" records the tab as a WebM, for pages with canvas, WebGL or video that a DOM replay cannot show.
+- **A video when the page needs one.** "Record tab video" records the tab as a WebM, for pages with canvas, WebGL or video that a DOM replay cannot show. It attaches to Basecamp drafts and VibeQ tasks, and goes into the evidence ZIP.
 - **A record for agents.** Claude Code, Codex and Cursor read reviewed recordings over MCP.
 
 It is a browser extension and nothing else. There is no desktop app to install and no account. It's free.
@@ -104,7 +106,7 @@ The voice in the recording says: "I add the Oxygen snowboard to the cart. Now I 
 
 This is the task Lens made from it. A model wrote the title and the findings. The failed request and the steps come from the recording.
 
-<img src="/images/lens/lens-task.webp" alt="The task Lens wrote: a title, three tags, four findings and the failed POST /cart request with HTTP 500" width="1560" height="960" loading="lazy" decoding="async"/>
+<img src="/images/lens/lens-task.webp" alt="The task Lens wrote: a title, three tags, four findings and a recording card with a replay thumbnail, 3 steps and 2 failed requests" width="1560" height="960" loading="lazy" decoding="async"/>
 
 *The finding "Expected: the cart stays open" comes from the last thing the voice said.*
 
@@ -145,7 +147,7 @@ No MCP? The evidence ZIP holds the same files.
 Lens is one Manifest V3 extension, built with WXT and React.
 
 - **In the page**, a content script records the DOM with rrweb and notes each step. Inputs are masked there, before anything is stored.
-- **In the background**, a collector reads the network and the console through the `debugger` permission, takes a screenshot after each step and keeps the last ten minutes of each allowed tab.
+- **In the background**, a collector attaches Chrome's `debugger` during a recording to capture request bodies, console errors and a screenshot after each step. Between recordings on a watched site it steps back to `webRequest` (status only, no bodies) and keeps the last ten minutes in memory for Instant replay without showing Chrome's debugging bar.
 - **The engine** is the store and everything around it: IndexedDB, the export, speech and the AI calls. Pages call it directly. There is no other process.
 - **Speech** runs in the browser: NVIDIA Parakeet TDT by default, or Whisper. A cloud service with your own key also works.
 - **The Remote MCP server** is a Cloudflare Worker. It keeps a synced review in KV for 90 days under a hash of your token.
@@ -153,20 +155,20 @@ Lens is one Manifest V3 extension, built with WXT and React.
 
 | Browser | Level | Why |
 |---|---|---|
-| Chrome, Edge, Brave, Chromium | Full | `debugger` gives request bodies and a screenshot after each step |
-| Firefox | Limited | No `debugger`. Lens uses `webRequest` and page probes |
+| Chrome, Edge, Brave, Chromium | Full | `debugger` gives request bodies and a screenshot after each step; `webRequest` watches between recordings without the debugging bar |
+| Firefox | Limited | No `debugger`. Lens uses `webRequest`, page console and CSP error hooks |
 | Safari | Not supported | No equivalent of either |
 
 <figure class="studio-visual studio-snapshot" aria-labelledby="lens-snapshot-title">
   <div class="studio-visual-head">
     <span id="lens-snapshot-title">repository snapshot</span>
-    <strong>main @ 12f2c31 · Nov 29, 2026</strong>
+    <strong>main @ 70bf133 · Dec 7, 2026</strong>
   </div>
   <div class="studio-snapshot-grid">
-    <div class="studio-snapshot-card"><strong>228</strong><span>commits since the rebuild began</span></div>
-    <div class="studio-snapshot-card"><strong>16</strong><span>calendar days from first commit to this snapshot</span></div>
-    <div class="studio-snapshot-card"><strong>22,000</strong><span>lines of TypeScript in the extension</span></div>
-    <div class="studio-snapshot-card"><strong>122</strong><span>unit tests</span></div>
+    <div class="studio-snapshot-card"><strong>262</strong><span>commits since the rebuild began</span></div>
+    <div class="studio-snapshot-card"><strong>24</strong><span>calendar days from first commit to this snapshot</span></div>
+    <div class="studio-snapshot-card"><strong>24,800</strong><span>lines of TypeScript in the extension</span></div>
+    <div class="studio-snapshot-card"><strong>153</strong><span>unit tests</span></div>
     <div class="studio-snapshot-card"><strong>35,728</strong><span>lines deleted with the desktop app</span></div>
     <div class="studio-snapshot-card"><strong>6</strong><span>read-only MCP tools</span></div>
   </div>
@@ -182,7 +184,7 @@ On 14 November I started a rebuild. It had a Rust daemon, a native messaging shi
 <figure class="studio-visual studio-timeline" aria-labelledby="lens-timeline-title">
   <div class="studio-visual-head">
     <span id="lens-timeline-title">what shipped, in order</span>
-    <strong>Sep 8 → Nov 29, 2026 · from the git log</strong>
+    <strong>Sep 8 → Dec 7, 2026 · from the git log</strong>
   </div>
   <ol>
     <li><time>Sep 8</time><div><b>The first Native Browser Lens</b><span>Veniamin's version files reviewed defects through the VibeQ MCP.</span></div></li>
@@ -194,7 +196,8 @@ On 14 November I started a rebuild. It had a Rust daemon, a native messaging shi
     <li><time>Nov 29</time><div><b>The Rust code leaves the repository</b><span>182 files and 35,728 lines. The same day a real store finds three bugs in the replay.</span></div></li>
     <li><time>Nov 29</time><div><b>0.14: a share link</b><span>A review opens in any browser. It is encrypted before it leaves and the key stays in the link.</span></div></li>
     <li><time>Nov 29</time><div><b>0.15: a new design of every screen</b><span>One button starts a recording. The panel shows the voice level, the last step and the failed requests while it records.</span></div></li>
-    <li><time>Nov 30</time><div><b>0.16: Instant replay</b><span>Lens watches a site after its first recording. One button saves a problem after it happened.</span></div></li>
+    <li><time>Nov 30</time><div><b>0.16: Instant replay</b><span>Lens watches a site after its first recording without showing Chrome's debugging bar. One button saves a problem after it happened.</span></div></li>
+    <li><time>Dec 7</time><div><b>0.16.1: Firefox console capture and cleaner evidence</b><span>Firefox captures page console and CSP errors, aborted requests are filtered out, and tab videos attach to VibeQ tasks.</span></div></li>
   </ol>
   <figcaption>Every date is a commit date in the repository.</figcaption>
 </figure>
@@ -227,7 +230,7 @@ I used to think a demo store was the honest way to show a tool. But its bugs wer
 
 A bug recorder sees everything on the page. Lens is built so that most of it never gets stored.
 
-- **You choose the sites.** Lens reads a site only after you allow it, one site at a time. Everywhere else it does nothing.
+- **You choose the sites.** Lens reads a site only after you allow it, one site at a time. "Stop watching" ends the ten-minute Instant replay buffer. Everywhere else it does nothing.
 - **Secrets are left out.** Passwords, card numbers and private fields are masked. Cookies, request headers and tokens are never recorded.
 - **Your voice stays local.** The speech model runs in your browser, unless you choose a cloud service with your own key.
 - **Recordings stay in the browser** until you file, export, share or sync a review.
@@ -240,6 +243,6 @@ The [privacy policy](https://lens.sirv.studio/privacy) and the reason for [each 
 
 Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/sirv-lens/lihjnfpbomppjmdlnchkookggmefanbg) for Chrome, Edge and Brave, or from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/sirv-lens/). Open the side panel on a site you test, and press "Record this site".
 
-The source is [on GitHub](https://github.com/sirv/native-browser-lens), with the same packages and their SHA-256 sums under Releases.
+The source is [on GitHub](https://github.com/sirv/native-browser-lens) under Apache 2.0, with the same packages and their SHA-256 sums under Releases.
 
 <a href="https://lens.sirv.studio" target="_blank" rel="noopener">Install Sirv Lens <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
