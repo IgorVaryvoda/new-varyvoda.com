@@ -5,6 +5,6 @@ type: ortholinear
 url: /ortholinear/
 date: 2026-12-14
 draft: false
-app_store_url: "https://apps.apple.com/app/id6808996711?ct=web_cta&mt=8"
+app_store_url: "https://apps.apple.com/app/id6808996711?pt=126383357&ct=web_cta&mt=8"
 ogImage: "https://www.varyvoda.com/images/posts/ortholinear-a-keyboard-for-big-thumbs.jpg"
 ---

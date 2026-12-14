@@ -49,4 +49,4 @@ weight: 2
 
 Phone keyboards still copy mechanical typewriter stagger from the 1870s, wasting space while leaving letters cramped under adult thumbs. I wanted tall, wide, equal-width keys in straight rows — with zero telemetry and no Full Access permission.
 
-[Visit the Ortholinear page](/ortholinear/) · [Download on the App Store](https://apps.apple.com/app/id6808996711?ct=web_cta&mt=8) · [Source on GitHub](https://github.com/IgorVaryvoda/Ortholinear) · [Read the launch post](/posts/ortholinear-a-keyboard-for-big-thumbs/)
+[Visit the Ortholinear page](/ortholinear/) · [Download on the App Store](https://apps.apple.com/app/id6808996711?pt=126383357&ct=web_cta&mt=8) · [Source on GitHub](https://github.com/IgorVaryvoda/Ortholinear) · [Read the launch post](/posts/ortholinear-a-keyboard-for-big-thumbs/)

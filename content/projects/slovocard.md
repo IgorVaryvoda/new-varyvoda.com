@@ -4,6 +4,7 @@ date: 2025-12-14
 lastmod: 2026-09-23
 draft: false
 project_url: "https://www.slovocard.com"
+app_store_url: "https://apps.apple.com/app/id6835409692"
 image: "https://cdn.earthroulette.com/varyvoda/slovocard.png"
 image_alt: "SlovoCard spaced-repetition review interface for Balkan-language vocabulary"
 description: "Learn and retain an 8,000-word Balkan-language deck through spaced repetition."

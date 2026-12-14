@@ -5,7 +5,7 @@
 {{- $tagline := .tagline -}}
 {{- $ct := .ct | default "web_inline_ios" -}}
 {{- $accent := .accent | default "#1f6e61" -}}
-{{- $url := printf "https://apps.apple.com/app/id%s?ct=%s&mt=8" $appId $ct -}}
+{{- $url := printf "https://apps.apple.com/app/id%s?pt=126383357&ct=%s&mt=8" $appId $ct -}}
 <div class="ios-fallback-banner" id="ios-fallback-{{ $appId }}" hidden role="region" aria-label="Get {{ $name }} on the App Store">
   <button type="button" class="ios-fallback-close" aria-label="Dismiss banner">&times;</button>
   <div class="ios-fallback-copy">

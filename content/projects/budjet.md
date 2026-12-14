@@ -5,6 +5,7 @@ lastmod: 2026-09-23
 draft: false
 homepage_weight: 4
 project_url: "https://www.budjet.app"
+app_store_url: "https://apps.apple.com/app/id6804653807"
 image: "https://cdn.earthroulette.com/budjet/og.png"
 image_alt: "BudJet personal finance overview with transactions, budgets and receipt data"
 description: "A personal finance tracker I built because I wanted one I would actually use. Scan a receipt, let AI extract and categorize the line items, then see where the money went without turning bookkeeping into a second job."
