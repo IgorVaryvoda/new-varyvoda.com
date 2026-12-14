@@ -34,6 +34,7 @@
   <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "SoftwareApplication" "name" "Press: Photo Video Compressor" "url" .Permalink "description" .Description "image" ($icon.Permalink) "applicationCategory" "PhotoApplication" "operatingSystem" "iOS 26.0 or later" "installUrl" .Params.app_store_url "author" (dict "@type" "Person" "name" "Igor Varyvoda" "url" .Site.BaseURL) "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD" "description" "Free with an optional one-time in-app purchase") | jsonify | safeJS }}</script>
 </head>
 <body class="press-page">
+  {{ partial "ios-fallback-banner.html" (dict "appId" "6814991311" "name" "Press for iPhone" "tagline" "Shrink videos & clean photos offline · One-time unlock" "ct" "press_inline_ios" "accent" "#1b6b63") }}
   <a class="press-skip" href="#main">Skip to content</a>
   <header class="press-header press-wrap">
     <a class="press-brand" href="/press-iphone/" aria-label="Press for iPhone home">

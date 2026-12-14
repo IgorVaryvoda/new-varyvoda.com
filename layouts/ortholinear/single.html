@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <meta name="theme-color" content="#1f6e61">
+  <meta name="author" content="Igor Varyvoda">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ .Description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ .Params.ogImage }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ .Title }}">
+  <meta name="twitter:description" content="{{ .Description }}">
+  <meta name="twitter:image" content="{{ .Params.ogImage }}">
+  <meta name="apple-itunes-app" content="app-id=6808996711">
+  <link rel="preload" href="/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+  {{ $fonts := resources.Get "css/fonts.css" }}
+  {{ $shared := resources.Get "css/custom.css" }}
+  {{ $css := slice $fonts $shared | resources.Concat "css/ortholinear-base.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "SoftwareApplication" "name" "Ortholinear: Big Keys Keyboard" "url" .Permalink "description" .Description "image" .Params.ogImage "applicationCategory" "UtilitiesApplication" "operatingSystem" "iOS 17.0 or later" "installUrl" "https://apps.apple.com/app/id6808996711" "author" (dict "@type" "Person" "name" "Igor Varyvoda" "url" .Site.BaseURL) "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD" "description" "Free with an optional $9.99 one-time Ortholinear Pro unlock") | jsonify | safeJS }}</script>
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --surface: #fbf9f4;
+      --ink: #15201e;
+      --muted: #4f5e5a;
+      --accent: #1f6e61;
+      --accent-soft: rgba(31, 110, 97, 0.1);
+      --border: rgba(21, 32, 30, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141a1a;
+        --surface: #1b2323;
+        --ink: #f1efe9;
+        --muted: #9eb0ab;
+        --accent: #38a896;
+        --accent-soft: rgba(56, 168, 150, 0.16);
+        --border: rgba(241, 239, 233, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body.ortho-page {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Geologica", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    .ortho-wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .ortho-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 20px 24px; max-width: 1040px; margin: 0 auto;
+    }
+    .ortho-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); font-weight: 700; font-size: 19px; letter-spacing: -0.02em;
+    }
+    .ortho-mark {
+      display: grid; grid-template-columns: repeat(3, 7px); gap: 3px;
+      padding: 6px; border-radius: 9px; background: var(--accent);
+    }
+    .ortho-mark span { width: 7px; height: 7px; border-radius: 2px; background: #fbf9f4; display: block; }
+    .ortho-nav { display: flex; gap: 20px; font-size: 14px; }
+    .ortho-nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .ortho-nav a:hover { color: var(--ink); }
+
+    .ortho-hero {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;
+      padding: 40px 0 64px;
+    }
+    @media (max-width: 820px) { .ortho-hero { grid-template-columns: 1fr; gap: 32px; padding: 24px 0 48px; } }
+    .ortho-kicker {
+      display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-soft); padding: 5px 11px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .ortho-hero h1 {
+      font-size: clamp(36px, 5.2vw, 56px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 18px;
+    }
+    .ortho-dek { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 52ch; }
+    .ortho-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .ortho-store {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 22px; border-radius: 13px; background: var(--accent); color: #fff;
+      text-decoration: none; font-weight: 600; font-size: 16px;
+    }
+    .ortho-store:hover { opacity: 0.92; }
+    .ortho-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 18px; border-radius: 13px; border: 1px solid var(--border);
+      color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px;
+    }
+    .ortho-note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+    .ortho-phone {
+      margin: 0; text-align: center;
+    }
+    .ortho-phone img {
+      width: 100%; max-width: 310px; height: auto; border-radius: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16); border: 1px solid var(--border);
+    }
+
+    .ortho-strip {
+      background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 18px 0; text-align: center; font-size: 15px; color: var(--muted);
+    }
+    .ortho-strip strong { color: var(--ink); }
+
+    .ortho-section { padding: 64px 0; }
+    .ortho-section h2 { font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -0.025em; margin: 0 0 14px; line-height: 1.15; }
+    .ortho-section-lead { font-size: 17px; color: var(--muted); max-width: 60ch; margin: 0 0 36px; }
+
+    .ortho-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    @media (max-width: 820px) { .ortho-grid { grid-template-columns: 1fr; } }
+    .ortho-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .ortho-card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.015em; }
+    .ortho-card p { margin: 0; font-size: 15px; color: var(--muted); }
+
+    .ortho-screens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 12px; }
+    @media (max-width: 820px) { .ortho-screens { grid-template-columns: 1fr; } }
+    .ortho-screens figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; text-align: center; }
+    .ortho-screens img { width: 100%; max-width: 240px; height: auto; border-radius: 18px; border: 1px solid var(--border); }
+    .ortho-screens figcaption { margin-top: 14px; text-align: left; }
+    .ortho-screens figcaption strong { display: block; font-size: 16px; margin-bottom: 4px; }
+    .ortho-screens figcaption span { font-size: 14px; color: var(--muted); }
+
+    .ortho-plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    @media (max-width: 720px) { .ortho-plans { grid-template-columns: 1fr; } }
+    .ortho-plan {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px;
+    }
+    .ortho-plan.pro { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .ortho-price { font-size: 32px; font-weight: 700; margin: 8px 0 12px; letter-spacing: -0.02em; }
+    .ortho-price small { font-size: 15px; font-weight: 500; color: var(--muted); }
+    .ortho-plan ul { margin: 16px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+    .ortho-plan li { margin-bottom: 8px; }
+
+    .ortho-faqs details {
+      border-bottom: 1px solid var(--border); padding: 16px 0;
+    }
+    .ortho-faqs summary { font-weight: 600; font-size: 16px; cursor: pointer; }
+    .ortho-faqs p { margin: 10px 0 0; color: var(--muted); font-size: 15px; max-width: 68ch; }
+
+    .ortho-footer {
+      border-top: 1px solid var(--border); padding: 36px 24px; max-width: 1040px; margin: 32px auto 0;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted);
+    }
+    .ortho-footer a { color: var(--ink); text-decoration: none; }
+    .ortho-footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  </style>
+</head>
+<body class="ortho-page">
+  {{ partial "ios-fallback-banner.html" (dict "appId" "6808996711" "name" "Ortholinear Keyboard" "tagline" "Big keys, 100% offline · iPhone & iPad" "ct" "web_inline_ios" "accent" "#1f6e61") }}
+  <header class="ortho-header">
+    <a class="ortho-brand" href="/ortholinear/">
+      <span class="ortho-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+      <span>Ortholinear</span>
+    </a>
+    <nav class="ortho-nav" aria-label="Ortholinear">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/IgorVaryvoda/Ortholinear">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="ortho-wrap ortho-hero">
+      <div>
+        <span class="ortho-kicker">iPhone &amp; iPad · No Full Access</span>
+        <h1>Bigger keys.<br>Fewer typos.</h1>
+        <p class="ortho-dek">A native ortholinear keyboard with straight rows, wider letters, and adjustable key height up to 88&nbsp;pt. Works 100% offline with zero tracking — in English, Ukrainian, Colemak, Dvorak, and 13 European languages.</p>
+        <div class="ortho-actions">
+          <a class="ortho-store" href="{{ .Params.app_store_url }}">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M17.1 12.3c0-2.1 1.7-3.2 1.8-3.3-1-1.5-2.6-1.7-3.1-1.7-1.3-.2-2.5.7-3.2.7-.6 0-1.7-.7-2.8-.7-1.5 0-2.8.8-3.5 2-1.5 2.5-.4 6.3 1 8.3.7 1 1.4 2 2.5 1.9 1 0 1.4-.6 2.7-.6s1.6.6 2.8.6 1.8-1 2.5-1.9c.8-1.1 1.1-2.1 1.1-2.1-.1 0-2.2-.9-2.2-3.2ZM15 5.9c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.4 1.2-.5.6-1 1.6-.9 2.5.9.1 1.9-.5 2.5-1.2Z"/></svg>
+            <span>Download on the App Store</span>
+          </a>
+          <a class="ortho-secondary" href="https://github.com/IgorVaryvoda/Ortholinear">MIT Open Source ↗</a>
+        </div>
+        <p class="ortho-note">Free to use · Optional $9.99 one-time Pro unlock · iOS 17 or later</p>
+      </div>
+      <figure class="ortho-phone">
+        {{ partial "responsive-local-image.html" (dict "src" "/images/posts/ortholinear-english.webp" "alt" "Ortholinear English keyboard on iPhone showing tall equal-width keys in straight rows" "sizes" "(max-width: 820px) 76vw, 310px" "fallbackWidth" 640 "loading" "eager" "fetchpriority" "high") }}
+      </figure>
+    </section>
+
+    <div class="ortho-strip">
+      <div class="ortho-wrap"><strong>Your words never leave your phone.</strong> RequestsOpenAccess is false — no network, no analytics, no accounts, no forced autocorrect.</div>
+    </div>
+
+    <section class="ortho-wrap ortho-section" id="features">
+      <h2>Built for real thumbs — and people who care how they type.</h2>
+      <p class="ortho-section-lead">Standard phone keyboards stagger every row and squeeze letters to make room for keys you barely touch. Ortholinear lines every letter up in a straight grid and lets you tune the exact size.</p>
+      <div class="ortho-grid">
+        <div class="ortho-card">
+          <h3>Tall, wide touch targets</h3>
+          <p>Scale letter keys up to 88&nbsp;pt tall and labels up to 36&nbsp;pt, extend touch zones into the gaps between keys, or switch between Big Letters, Balanced, and Original presets.</p>
+        </div>
+        <div class="ortho-card">
+          <h3>No Full Access. Ever.</h3>
+          <p>Apple enforces the sandbox: the keyboard extension cannot touch the network. Suggestions and glide typing run completely on-device and never auto-replace a word unless you tap.</p>
+        </div>
+        <div class="ortho-card">
+          <h3>15 languages &amp; alt layouts</h3>
+          <p>English (QWERTY, Colemak, Colemak-DH, Dvorak, Workman), Ukrainian, Polish, German, French (AZERTY &amp; Canadian QWERTY), Spanish, Czech, Slovak, Croatian/Serbian/Bosnian, Nordic, and Dutch.</p>
+        </div>
+      </div>
+
+      <div class="ortho-screens" style="margin-top: 32px;">
+        <figure>
+          {{ partial "responsive-local-image.html" (dict "src" "/images/posts/ortholinear-settings.webp" "alt" "Live keyboard preview with key height, letter size, and spacing sliders" "sizes" "(max-width: 820px) 72vw, 240px" "fallbackWidth" 480 "loading" "lazy") }}
+          <figcaption><strong>Live geometry sliders</strong><span>Adjust key height, letter size, Delete/Return width, and spacing while typing on the live preview.</span></figcaption>
+        </figure>
+        <figure>
+          {{ partial "responsive-local-image.html" (dict "src" "/images/posts/ortholinear-themes.webp" "alt" "Ortholinear themes including Tokyo Night, Catppuccin Mocha, Nord, and High Contrast" "sizes" "(max-width: 820px) 72vw, 240px" "fallbackWidth" 480 "loading" "lazy") }}
+          <figcaption><strong>Seven free themes</strong><span>Warm Light, Soft Dark, High Contrast, Tokyo Night, Catppuccin Mocha, Nord, or Automatic.</span></figcaption>
+        </figure>
+        <figure>
+          {{ partial "responsive-local-image.html" (dict "src" "/images/posts/ortholinear-languages.webp" "alt" "Ortholinear language and layout picker showing Ukrainian, English, Polish, German, French, and more" "sizes" "(max-width: 820px) 72vw, 240px" "fallbackWidth" 480 "loading" "lazy") }}
+          <figcaption><strong>Free Layout Workshop</strong><span>Rearrange any letter, choose long-press characters, and share custom <code>.ortholayout</code> files.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ortho-wrap ortho-section" id="pricing">
+      <h2>Everything essential is free. Pro is one purchase.</h2>
+      <p class="ortho-section-lead">No weekly subscription, no ads, and no paywall on basic accessibility or languages.</p>
+      <div class="ortho-plans">
+        <div class="ortho-plan">
+          <h3>Ortholinear (Free)</h3>
+          <p class="ortho-price">$0 <small>forever · MIT open source</small></p>
+          <ul>
+            <li>Adjustable key height (36–88&nbsp;pt), letter size &amp; spacing</li>
+            <li>All 15 languages + Colemak, Colemak-DH, Dvorak &amp; Workman</li>
+            <li>Offline glide typing &amp; tap-only word suggestions</li>
+            <li>Top-row digit flicks, cursor glide on Space, 7 free themes</li>
+            <li>Full Layout Workshop &amp; <code>.ortholayout</code> file sharing</li>
+          </ul>
+        </div>
+        <div class="ortho-plan pro">
+          <h3>Ortholinear Pro</h3>
+          <p class="ortho-price">$9.99 <small>once · no subscription · Family Sharing</small></p>
+          <ul>
+            <li>4-way flicks on every key (swipe any letter for symbols)</li>
+            <li>8 custom keycap colorways, custom fonts &amp; sculpted keycaps</li>
+            <li>Navigation layer: move/delete by word or line, paired brackets</li>
+            <li>Text expansions (type <code>;mail</code> → your email address)</li>
+            <li>Custom layers for math/code/writing &amp; saved setups</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ortho-wrap ortho-section ortho-faqs" id="faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>Why doesn’t Ortholinear ask for Full Access?</summary>
+        <p>Without Full Access, iOS blocks a keyboard extension from making network requests. Ortholinear runs its bundled dictionaries, glide decoder, and layout settings completely on-device, so you never have to trust a server with what you type.</p>
+      </details>
+      <details>
+        <summary>How do I enable Ortholinear after installing?</summary>
+        <p>Open <strong>Settings → General → Keyboard → Keyboards → Add New Keyboard → Ortholinear</strong>. Leave Allow Full Access off. Then tap or hold the globe key in any app to switch to Ortholinear.</p>
+      </details>
+      <details>
+        <summary>Does it work on iPad too?</summary>
+        <p>Yes — Ortholinear is a native universal app for both iPhone and iPad, with independent geometry settings and landscape height capping.</p>
+      </details>
+      <details>
+        <summary>Can I try it before changing my iPhone keyboard settings?</summary>
+        <p>Yes. The app opens directly into an interactive test drive where you can type, resize keys, switch languages, and try gestures before enabling the system keyboard.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="ortho-footer">
+    <div>
+      <a href="/"><strong>Made by Igor Varyvoda</strong></a> ·
+      <a href="/posts/ortholinear-a-keyboard-for-big-thumbs/">Read why I built it</a>
+    </div>
+    <nav aria-label="Links">
+      <a href="{{ .Params.app_store_url }}">App Store</a>
+      <a href="https://github.com/IgorVaryvoda/Ortholinear">GitHub</a>
+      <a href="https://github.com/IgorVaryvoda/Ortholinear/blob/main/PRIVACY.md">Privacy</a>
+      <a href="https://github.com/IgorVaryvoda/Ortholinear/blob/main/SUPPORT.md">Support</a>
+      <a href="/press-iphone/">Press for iPhone</a>
+    </nav>
+  </footer>
+</body>
+</html>

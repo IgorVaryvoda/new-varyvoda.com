@@ -18,6 +18,7 @@
   <meta property="og:image" content="{{ $og }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ $og }}">
+  <meta name="apple-itunes-app" content="app-id=6819591230">
   {{ $icon := resources.Get "images/stitch-puzzle/icon.png" }}
   {{ $favicon := $icon.Resize "64x webp" }}
   <link rel="icon" href="{{ $favicon.RelPermalink }}">
@@ -29,6 +30,7 @@
   {{ block "schema" . }}{{ end }}
 </head>
 <body class="charts">
+  {{ partial "ios-fallback-banner.html" (dict "appId" "6819591230" "name" "Stitch Puzzle" "tagline" "Play this chart as a calm puzzle on iPhone & iPad" "ct" "charts_inline_ios" "accent" "#8c4a3c") }}
   <a class="skip" href="#main">Skip to content</a>
   <header class="header wrap">
     <a class="brand" href="/stitch-puzzle/" aria-label="Stitch Puzzle home"><img src="{{ $favicon.RelPermalink }}" alt="" width="48" height="48"><span>Stitch Puzzle</span></a>
