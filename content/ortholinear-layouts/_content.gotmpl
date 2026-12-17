@@ -1,0 +1,11 @@
+{{- $date := time.AsTime "2026-12-17T00:00:00Z" }}
+{{- range hugo.Data.ortholinear_layouts.layouts }}
+  {{- $.AddPage (dict
+    "kind" "page"
+    "path" .slug
+    "title" .seo_title
+    "dates" (dict "date" $date "lastmod" $date)
+    "sitemap" (dict "priority" 0.8)
+    "params" (dict "layout" . "description" .description)
+  ) }}
+{{- end }}

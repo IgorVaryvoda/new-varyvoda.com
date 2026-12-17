@@ -1,0 +1,39 @@
+{{ define "schema" }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "CollectionPage" "name" .Title "description" .Description "url" .Permalink "author" (dict "@type" "Person" "name" "Igor Varyvoda" "url" site.BaseURL) | jsonify | safeJS }}</script>
+{{ end }}
+
+{{ define "main" }}
+{{ $layouts := hugo.Data.ortholinear_layouts.layouts }}
+<section class="ol-hero">
+  <span class="ol-kicker">Free Layout Workshop · {{ len $layouts }} verified layouts</span>
+  <h1>Free keyboard layouts for iPhone &amp; iPad.</h1>
+  <p class="ol-lead">Every file below is a plain JSON <code>.ortholayout</code> file you can open directly in Ortholinear’s free Layout Workshop — no Pro purchase, no account, and no Full Access required. Preview any layout, download it, or tweak individual keys to fit your thumbs.</p>
+  <div class="ol-actions">
+    <a class="ol-btn-primary" href="https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?pt=126383357&ct=layouts&mt=8">Download Ortholinear (Free)</a>
+    <a class="ol-btn-secondary" href="https://github.com/IgorVaryvoda/Ortholinear/tree/main/docs/layouts">Share your layout via PR ↗</a>
+  </div>
+</section>
+
+<section class="ol-grid" aria-label="Downloadable layouts">
+  {{- range $layouts }}
+  <a class="ol-card" href="/ortholinear/layouts/{{ .slug }}/">
+    <div class="ol-card-head">
+      <span class="ol-card-cat">{{ .category }}</span>
+      <span class="ol-card-grid">{{ .language_label }} · {{ .grid_label }}</span>
+    </div>
+    <h2>{{ .title }}</h2>
+    <p>{{ .summary }}</p>
+    {{ partial "ortholinear-grid-svg.html" (dict "rows" .rows "compact" true "label" (printf "%s keyboard preview" .title)) }}
+    <span class="ol-card-foot">View &amp; download .ortholayout →</span>
+  </a>
+  {{- end }}
+</section>
+
+<section class="ol-cta-box">
+  <div>
+    <h2>Built a better keymap?</h2>
+    <p>Export any layout from Ortholinear’s free Layout Workshop as a <code>.ortholayout</code> file and open a pull request to <code>docs/layouts/</code> on GitHub. It contains only letters and long-press holds — never your settings or text.</p>
+  </div>
+  <a class="ol-btn-secondary" href="https://github.com/IgorVaryvoda/Ortholinear/tree/main/docs/layouts">Open GitHub repo ↗</a>
+</section>
+{{ end }}

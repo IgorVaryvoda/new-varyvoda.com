@@ -97,5 +97,7 @@ disqusShortname = "varyvoda"
 # Free Stitch Puzzle charts: content/stitch-charts, pages made from data/stitch_charts.json
 [permalinks.page]
   stitch-charts = "/stitch-puzzle/charts/:contentbasename/"
+  ortholinear-layouts = "/ortholinear/layouts/:contentbasename/"
 [permalinks.section]
   stitch-charts = "/stitch-puzzle/charts/"
+  ortholinear-layouts = "/ortholinear/layouts/"

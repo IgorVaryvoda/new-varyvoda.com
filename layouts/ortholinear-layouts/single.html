@@ -1,0 +1,87 @@
+{{ define "schema" }}
+{{ $l := .Params.layout }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice
+  (dict "@type" "CreativeWork" "name" $l.seo_title "description" $l.description "url" .Permalink "isAccessibleForFree" true "inLanguage" "en"
+    "encodingFormat" "application/json" "author" (dict "@type" "Person" "name" "Igor Varyvoda" "url" site.BaseURL))
+  (dict "@type" "BreadcrumbList" "itemListElement" (slice
+    (dict "@type" "ListItem" "position" 1 "name" "Ortholinear" "item" (absURL "/ortholinear/"))
+    (dict "@type" "ListItem" "position" 2 "name" "Free layouts" "item" (absURL "/ortholinear/layouts/"))
+    (dict "@type" "ListItem" "position" 3 "name" $l.title "item" .Permalink)))
+) | jsonify | safeJS }}</script>
+{{ end }}
+
+{{ define "main" }}
+{{ $l := .Params.layout }}
+{{ $all := hugo.Data.ortholinear_layouts.layouts }}
+<nav class="ol-crumbs" aria-label="Breadcrumb">
+  <a href="/ortholinear/">Ortholinear</a> › <a href="/ortholinear/layouts/">Free layouts</a> › <span>{{ $l.title }}</span>
+</nav>
+
+<section class="ol-hero">
+  <span class="ol-kicker">{{ $l.category }}</span>
+  <h1>{{ $l.title }}</h1>
+  <p class="ol-lead">{{ $l.summary }}</p>
+  <div class="ol-actions">
+    <a class="ol-btn-primary" href="{{ $l.download_url }}" download="{{ $l.filename }}">Download {{ $l.filename }}</a>
+    <a class="ol-btn-secondary" href="{{ $l.app_store_url }}">Get Ortholinear on iPhone &amp; iPad ↗</a>
+  </div>
+  <div class="ol-meta">
+    <span><strong>Language:</strong> {{ $l.language_label }}</span>
+    <span><strong>Grid:</strong> {{ $l.grid_label }}</span>
+    <span><strong>Privacy:</strong> No Full Access · 100% offline</span>
+    <span><strong>Price:</strong> Free (works without Pro)</span>
+  </div>
+</section>
+
+<section aria-label="Keyboard layout preview">
+  {{ partial "ortholinear-grid-svg.html" (dict "rows" $l.rows "compact" false "label" (printf "%s layout showing all three letter rows and long-press hints" $l.title)) }}
+</section>
+
+<section class="ol-two-col">
+  <div class="ol-panel">
+    <h2>Why use this layout</h2>
+    <p>{{ $l.why }}</p>
+    <ul>
+      {{- range $l.highlights }}
+      <li>{{ . }}</li>
+      {{- end }}
+    </ul>
+  </div>
+  <div class="ol-panel">
+    <h2>How to install in 20 seconds</h2>
+    <ol>
+      <li>Install <a href="{{ $l.app_store_url }}">Ortholinear</a> from the App Store (free, iOS 17+).</li>
+      <li>Tap <strong>Download {{ $l.filename }}</strong> above to save it to iPhone Files.</li>
+      <li>Open Ortholinear → <strong>Keyboard settings → Layout Workshop → Open a layout file</strong> and pick <code>{{ $l.filename }}</code>.</li>
+      <li>Tap <strong>Try it</strong> to test in the live preview, then tap <strong>Apply to keyboard</strong>.</li>
+    </ol>
+    <p style="margin-top: 14px; font-size: 13px;">A <code>.ortholayout</code> file is plain JSON holding only the keys and long-press characters — opening one changes nothing until you tap Apply.</p>
+  </div>
+</section>
+
+<section class="ol-cta-box">
+  <div>
+    <h2>Want bigger keys without giving up your privacy?</h2>
+    <p>Ortholinear runs 100% offline with <code>RequestsOpenAccess = false</code> — no analytics, no keystroke logging, and tap-only suggestions that never auto-replace words behind your back.</p>
+  </div>
+  <a class="ol-btn-primary" href="{{ $l.app_store_url }}">Download on the App Store</a>
+</section>
+
+<section style="margin-bottom: 40px;">
+  <h2 style="font-size: 20px; margin: 0 0 16px;">More free Ortholinear layouts</h2>
+  <div class="ol-grid" style="margin-top: 0;">
+    {{- range $all }}
+      {{- if ne .slug $l.slug }}
+      <a class="ol-card" href="/ortholinear/layouts/{{ .slug }}/">
+        <div class="ol-card-head">
+          <span class="ol-card-cat">{{ .category }}</span>
+          <span class="ol-card-grid">{{ .grid_label }}</span>
+        </div>
+        <h2 style="font-size: 17px;">{{ .title }}</h2>
+        <p>{{ .summary }}</p>
+      </a>
+      {{- end }}
+    {{- end }}
+  </div>
+</section>
+{{ end }}

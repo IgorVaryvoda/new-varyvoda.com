@@ -1,0 +1,16 @@
+{{- $rows := .rows -}}
+{{- $compact := .compact | default false -}}
+<div class="ortho-kb{{ if $compact }} ortho-kb-compact{{ end }}" role="img" aria-label="{{ .label | default "Ortholinear keyboard layout diagram" }}">
+  {{- range $rowIdx, $row := $rows }}
+  <div class="ortho-kb-row" style="--cols: {{ len $row }};">
+    {{- range $row }}
+    <div class="ortho-kb-key">
+      {{- if gt (len .alternatives) 0 }}
+      <span class="ortho-kb-hint">{{ delimit .alternatives " " }}</span>
+      {{- end }}
+      <span class="ortho-kb-char">{{ .output }}</span>
+    </div>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>

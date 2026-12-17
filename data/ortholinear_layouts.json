@@ -1,0 +1,1707 @@
+{
+  "layouts": [
+    {
+      "slug": "big-keys-seniors",
+      "title": "Big Keys Familiar QWERTY (9–9–7)",
+      "seo_title": "Big Keys iPhone Keyboard Layout for Large Fingers & Seniors (.ortholayout)",
+      "description": "Free downloadable 9-column QWERTY layout for Ortholinear on iPhone and iPad. Moves rare Q onto long-press W so every top-row key gets wider without changing familiar QWERTY order.",
+      "category": "Big Keys & Accessibility",
+      "language": "english",
+      "language_label": "English",
+      "grid_label": "9 · 9 · 7 keys",
+      "app_store_url": "https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?pt=126383357&ct=layouts&mt=8",
+      "summary": "Keeps classic QWERTY muscle memory intact while dropping the top row from 10 keys to 9 by tucking Q onto a long-press of W.",
+      "why": "On a narrow iPhone screen, the 10-key top row is always the tightest squeeze. Moving Q (used in under 0.1% of English text) onto long-press W makes every top-row letter 11% wider while keeping A–L and Z–M exactly where your thumbs expect them.",
+      "highlights": [
+        "Maximum 9 keys per row — every key noticeably wider than stock iOS QWERTY",
+        "Zero relearning: every letter stays in its familiar QWERTY neighborhood",
+        "Hold W for Q (and Shift + hold W for capital Q)",
+        "Pairs cleanly with Ortholinear's Big Letters preset (72–88 pt tall keys) and High Contrast theme"
+      ],
+      "rows": [
+        [
+          {
+            "output": "w",
+            "alternatives": [
+              "q"
+            ]
+          },
+          {
+            "output": "e",
+            "alternatives": []
+          },
+          {
+            "output": "r",
+            "alternatives": []
+          },
+          {
+            "output": "t",
+            "alternatives": []
+          },
+          {
+            "output": "y",
+            "alternatives": []
+          },
+          {
+            "output": "u",
+            "alternatives": []
+          },
+          {
+            "output": "i",
+            "alternatives": []
+          },
+          {
+            "output": "o",
+            "alternatives": []
+          },
+          {
+            "output": "p",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "a",
+            "alternatives": []
+          },
+          {
+            "output": "s",
+            "alternatives": []
+          },
+          {
+            "output": "d",
+            "alternatives": []
+          },
+          {
+            "output": "f",
+            "alternatives": []
+          },
+          {
+            "output": "g",
+            "alternatives": []
+          },
+          {
+            "output": "h",
+            "alternatives": []
+          },
+          {
+            "output": "j",
+            "alternatives": []
+          },
+          {
+            "output": "k",
+            "alternatives": []
+          },
+          {
+            "output": "l",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "z",
+            "alternatives": []
+          },
+          {
+            "output": "x",
+            "alternatives": []
+          },
+          {
+            "output": "c",
+            "alternatives": []
+          },
+          {
+            "output": "v",
+            "alternatives": []
+          },
+          {
+            "output": "b",
+            "alternatives": []
+          },
+          {
+            "output": "n",
+            "alternatives": []
+          },
+          {
+            "output": "m",
+            "alternatives": []
+          }
+        ]
+      ],
+      "filename": "big-keys-seniors.ortholayout",
+      "download_url": "/ortholinear/layouts/big-keys-seniors.ortholayout"
+    },
+    {
+      "slug": "qwerty-8-column-max",
+      "title": "Ultra-Wide 8-Column QWERTY (8–8–6)",
+      "seo_title": "Ultra-Wide 8-Column iPhone Keyboard Layout for Big Thumbs (.ortholayout)",
+      "description": "Free 8-column English keyboard layout for iPhone and iPad. Up to 25% wider keys than stock iOS by placing Q, P, L, and Z on neighboring long-press keys.",
+      "category": "Big Keys & Accessibility",
+      "language": "english",
+      "language_label": "English",
+      "grid_label": "8 · 8 · 6 keys",
+      "app_store_url": "https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?pt=126383357&ct=layouts&mt=8",
+      "summary": "The widest practical QWERTY layout for iPhone: at most 8 keys across any row, giving every letter 25% more horizontal room.",
+      "why": "Built for big thumbs, shaky hands, or low-vision typing where hitting adjacent keys is the main frustration. Four edge letters (Q, P, L, Z) move to long-press on their immediate neighbors (W, O, K, A), keeping the core grid unmistakably QWERTY.",
+      "highlights": [
+        "Never more than 8 keys in a row — huge horizontal touch targets on any iPhone",
+        "Long-press hints show Q on W, P on O, L on K, and Z on A",
+        "Works 100% offline with tap-only suggestions and glide typing",
+        "Import in 10 seconds inside the free Layout Workshop"
+      ],
+      "rows": [
+        [
+          {
+            "output": "w",
+            "alternatives": [
+              "q"
+            ]
+          },
+          {
+            "output": "e",
+            "alternatives": []
+          },
+          {
+            "output": "r",
+            "alternatives": []
+          },
+          {
+            "output": "t",
+            "alternatives": []
+          },
+          {
+            "output": "y",
+            "alternatives": []
+          },
+          {
+            "output": "u",
+            "alternatives": []
+          },
+          {
+            "output": "i",
+            "alternatives": []
+          },
+          {
+            "output": "o",
+            "alternatives": [
+              "p"
+            ]
+          }
+        ],
+        [
+          {
+            "output": "a",
+            "alternatives": [
+              "z"
+            ]
+          },
+          {
+            "output": "s",
+            "alternatives": []
+          },
+          {
+            "output": "d",
+            "alternatives": []
+          },
+          {
+            "output": "f",
+            "alternatives": []
+          },
+          {
+            "output": "g",
+            "alternatives": []
+          },
+          {
+            "output": "h",
+            "alternatives": []
+          },
+          {
+            "output": "j",
+            "alternatives": []
+          },
+          {
+            "output": "k",
+            "alternatives": [
+              "l"
+            ]
+          }
+        ],
+        [
+          {
+            "output": "x",
+            "alternatives": []
+          },
+          {
+            "output": "c",
+            "alternatives": []
+          },
+          {
+            "output": "v",
+            "alternatives": []
+          },
+          {
+            "output": "b",
+            "alternatives": []
+          },
+          {
+            "output": "n",
+            "alternatives": []
+          },
+          {
+            "output": "m",
+            "alternatives": []
+          }
+        ]
+      ],
+      "filename": "qwerty-8-column-max.ortholayout",
+      "download_url": "/ortholinear/layouts/qwerty-8-column-max.ortholayout"
+    },
+    {
+      "slug": "colemak-dh-iphone",
+      "title": "Colemak-DH Ortholinear Matrix",
+      "seo_title": "Colemak-DH Keyboard Layout for iPhone & iPad (.ortholayout)",
+      "description": "Free ortholinear Colemak-DH layout for iPhone and iPad. Straight columns, home-row comfort, no Full Access, and instant import into Ortholinear's free Layout Workshop.",
+      "category": "Ergonomic & Alt-Layouts",
+      "language": "english",
+      "language_label": "English",
+      "grid_label": "9 · 10 · 7 keys",
+      "app_store_url": "https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?ppid=7de0451a-6cc2-4371-b875-d9eeab63b4df&pt=126383357&ct=layouts&mt=8",
+      "summary": "Matrix-friendly Colemak-DH tuned for straight ortholinear columns on iPhone and iPad, with D and H positioned for comfortable inner-column reaches.",
+      "why": "Mechanical keyboard users who type Colemak-DH on a Planck, Preonic, Corne, or Voyager hate switching back to staggered QWERTY on iOS. Ortholinear lines every key up in straight rows and updates glide decoding and nearby-key suggestions to match your custom grid.",
+      "highlights": [
+        "True Colemak-DH letter placement (Q W F P B J L U Y / A R S T G M N E I O / Z X C D V K H)",
+        "Straight ortholinear rows — zero typewriter stagger",
+        "Glide typing and tap-only suggestions follow the Colemak-DH key geometry",
+        "Zero tracking, no Full Access, MIT open-source core"
+      ],
+      "rows": [
+        [
+          {
+            "output": "q",
+            "alternatives": []
+          },
+          {
+            "output": "w",
+            "alternatives": []
+          },
+          {
+            "output": "f",
+            "alternatives": []
+          },
+          {
+            "output": "p",
+            "alternatives": []
+          },
+          {
+            "output": "b",
+            "alternatives": []
+          },
+          {
+            "output": "j",
+            "alternatives": []
+          },
+          {
+            "output": "l",
+            "alternatives": []
+          },
+          {
+            "output": "u",
+            "alternatives": []
+          },
+          {
+            "output": "y",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "a",
+            "alternatives": []
+          },
+          {
+            "output": "r",
+            "alternatives": []
+          },
+          {
+            "output": "s",
+            "alternatives": []
+          },
+          {
+            "output": "t",
+            "alternatives": []
+          },
+          {
+            "output": "g",
+            "alternatives": []
+          },
+          {
+            "output": "m",
+            "alternatives": []
+          },
+          {
+            "output": "n",
+            "alternatives": []
+          },
+          {
+            "output": "e",
+            "alternatives": []
+          },
+          {
+            "output": "i",
+            "alternatives": []
+          },
+          {
+            "output": "o",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "z",
+            "alternatives": []
+          },
+          {
+            "output": "x",
+            "alternatives": []
+          },
+          {
+            "output": "c",
+            "alternatives": []
+          },
+          {
+            "output": "d",
+            "alternatives": []
+          },
+          {
+            "output": "v",
+            "alternatives": []
+          },
+          {
+            "output": "k",
+            "alternatives": []
+          },
+          {
+            "output": "h",
+            "alternatives": []
+          }
+        ]
+      ],
+      "filename": "colemak-dh-iphone.ortholayout",
+      "download_url": "/ortholinear/layouts/colemak-dh-iphone.ortholayout"
+    },
+    {
+      "slug": "colemak-iphone",
+      "title": "Colemak Standard Ortholinear",
+      "seo_title": "Colemak Keyboard Layout for iPhone & iPad (.ortholayout)",
+      "description": "Free Colemak keyboard layout for iPhone and iPad with straight rows, big equal-width keys, offline suggestions, and zero Full Access.",
+      "category": "Ergonomic & Alt-Layouts",
+      "language": "english",
+      "language_label": "English",
+      "grid_label": "9 · 10 · 7 keys",
+      "app_store_url": "https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?ppid=7de0451a-6cc2-4371-b875-d9eeab63b4df&pt=126383357&ct=layouts&mt=8",
+      "summary": "Classic Colemak arranged on an ortholinear 9–10–7 grid so common English letters sit squarely on the middle home row.",
+      "why": "Over 70% of English typing happens on Colemak's home row (A R S T D H N E I O). Putting it on equal-width straight keys makes thumb typing calmer and cuts long diagonal reaches across the screen.",
+      "highlights": [
+        "Standard Colemak arrangement without extraneous punctuation crowding the rows",
+        "High home-row hit rate for two-thumb iPhone typing",
+        "Customizable key height, spacing, and themes (Tokyo Night, Catppuccin Mocha, Nord)",
+        "Also available directly in Settings → Languages → English layout"
+      ],
+      "rows": [
+        [
+          {
+            "output": "q",
+            "alternatives": []
+          },
+          {
+            "output": "w",
+            "alternatives": []
+          },
+          {
+            "output": "f",
+            "alternatives": []
+          },
+          {
+            "output": "p",
+            "alternatives": []
+          },
+          {
+            "output": "g",
+            "alternatives": []
+          },
+          {
+            "output": "j",
+            "alternatives": []
+          },
+          {
+            "output": "l",
+            "alternatives": []
+          },
+          {
+            "output": "u",
+            "alternatives": []
+          },
+          {
+            "output": "y",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "a",
+            "alternatives": []
+          },
+          {
+            "output": "r",
+            "alternatives": []
+          },
+          {
+            "output": "s",
+            "alternatives": []
+          },
+          {
+            "output": "t",
+            "alternatives": []
+          },
+          {
+            "output": "d",
+            "alternatives": []
+          },
+          {
+            "output": "h",
+            "alternatives": []
+          },
+          {
+            "output": "n",
+            "alternatives": []
+          },
+          {
+            "output": "e",
+            "alternatives": []
+          },
+          {
+            "output": "i",
+            "alternatives": []
+          },
+          {
+            "output": "o",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "z",
+            "alternatives": []
+          },
+          {
+            "output": "x",
+            "alternatives": []
+          },
+          {
+            "output": "c",
+            "alternatives": []
+          },
+          {
+            "output": "v",
+            "alternatives": []
+          },
+          {
+            "output": "b",
+            "alternatives": []
+          },
+          {
+            "output": "k",
+            "alternatives": []
+          },
+          {
+            "output": "m",
+            "alternatives": []
+          }
+        ]
+      ],
+      "filename": "colemak-iphone.ortholayout",
+      "download_url": "/ortholinear/layouts/colemak-iphone.ortholayout"
+    },
+    {
+      "slug": "dvorak-iphone",
+      "title": "Dvorak Simplified Ortholinear",
+      "seo_title": "Dvorak Keyboard Layout for iPhone & iPad (.ortholayout)",
+      "description": "Free Dvorak keyboard layout for iOS and iPadOS with straight rows, wide keys, apostrophe/comma/period on the top row, and offline tap-only suggestions.",
+      "category": "Ergonomic & Alt-Layouts",
+      "language": "english",
+      "language_label": "English",
+      "grid_label": "10 · 10 · 9 keys",
+      "app_store_url": "https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?ppid=7de0451a-6cc2-4371-b875-d9eeab63b4df&pt=126383357&ct=layouts&mt=8",
+      "summary": "Full Dvorak Simplified layout for iPhone and iPad with vowels grouped on the left home row and consonants on the right for crisp thumb alternation.",
+      "why": "Dvorak's left-vowel / right-consonant split shines on two-thumb mobile typing: your left and right thumbs naturally alternate instead of double-tapping the same side.",
+      "highlights": [
+        "Classic Dvorak home row (A O E U I D H T N S) for rapid two-thumb alternation",
+        "Includes apostrophe, comma, and period on the top-left just like desktop Dvorak",
+        "Nearby-key suggestion ranking adapts automatically to Dvorak positions",
+        "100% offline — no Full Access required"
+      ],
+      "rows": [
+        [
+          {
+            "output": "'",
+            "alternatives": []
+          },
+          {
+            "output": ",",
+            "alternatives": []
+          },
+          {
+            "output": ".",
+            "alternatives": []
+          },
+          {
+            "output": "p",
+            "alternatives": []
+          },
+          {
+            "output": "y",
+            "alternatives": []
+          },
+          {
+            "output": "f",
+            "alternatives": []
+          },
+          {
+            "output": "g",
+            "alternatives": []
+          },
+          {
+            "output": "c",
+            "alternatives": []
+          },
+          {
+            "output": "r",
+            "alternatives": []
+          },
+          {
+            "output": "l",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "a",
+            "alternatives": []
+          },
+          {
+            "output": "o",
+            "alternatives": []
+          },
+          {
+            "output": "e",
+            "alternatives": []
+          },
+          {
+            "output": "u",
+            "alternatives": []
+          },
+          {
+            "output": "i",
+            "alternatives": []
+          },
+          {
+            "output": "d",
+            "alternatives": []
+          },
+          {
+            "output": "h",
+            "alternatives": []
+          },
+          {
+            "output": "t",
+            "alternatives": []
+          },
+          {
+            "output": "n",
+            "alternatives": []
+          },
+          {
+            "output": "s",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "q",
+            "alternatives": []
+          },
+          {
+            "output": "j",
+            "alternatives": []
+          },
+          {
+            "output": "k",
+            "alternatives": []
+          },
+          {
+            "output": "x",
+            "alternatives": []
+          },
+          {
+            "output": "b",
+            "alternatives": []
+          },
+          {
+            "output": "m",
+            "alternatives": []
+          },
+          {
+            "output": "w",
+            "alternatives": []
+          },
+          {
+            "output": "v",
+            "alternatives": []
+          },
+          {
+            "output": "z",
+            "alternatives": []
+          }
+        ]
+      ],
+      "filename": "dvorak-iphone.ortholayout",
+      "download_url": "/ortholinear/layouts/dvorak-iphone.ortholayout"
+    },
+    {
+      "slug": "workman-iphone",
+      "title": "Workman Ergonomic Ortholinear",
+      "seo_title": "Workman Keyboard Layout for iPhone & iPad (.ortholayout)",
+      "description": "Free Workman keyboard layout for iPhone and iPad on a clean straight grid. Designed to reduce center-column reaches, with offline suggestions and zero tracking.",
+      "category": "Ergonomic & Alt-Layouts",
+      "language": "english",
+      "language_label": "English",
+      "grid_label": "9 · 10 · 7 keys",
+      "app_store_url": "https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?ppid=7de0451a-6cc2-4371-b875-d9eeab63b4df&pt=126383357&ct=layouts&mt=8",
+      "summary": "Workman layout on a straight ortholinear grid, putting high-frequency letters under natural thumb arcs instead of the center seam.",
+      "why": "Workman intentionally de-emphasizes the center columns, which happens to align well with two-thumb smartphone typing where reaching across the middle of a large iPhone strains both thumbs.",
+      "highlights": [
+        "Full Workman arrangement (Q D R W B J F U P / A S H T G Y N E O I / Z X M C V K L)",
+        "Reduced center-column stretch on large iPhones",
+        "Works with offline glide typing and custom themes",
+        "Editable in Layout Workshop if you want to tweak a single key"
+      ],
+      "rows": [
+        [
+          {
+            "output": "q",
+            "alternatives": []
+          },
+          {
+            "output": "d",
+            "alternatives": []
+          },
+          {
+            "output": "r",
+            "alternatives": []
+          },
+          {
+            "output": "w",
+            "alternatives": []
+          },
+          {
+            "output": "b",
+            "alternatives": []
+          },
+          {
+            "output": "j",
+            "alternatives": []
+          },
+          {
+            "output": "f",
+            "alternatives": []
+          },
+          {
+            "output": "u",
+            "alternatives": []
+          },
+          {
+            "output": "p",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "a",
+            "alternatives": []
+          },
+          {
+            "output": "s",
+            "alternatives": []
+          },
+          {
+            "output": "h",
+            "alternatives": []
+          },
+          {
+            "output": "t",
+            "alternatives": []
+          },
+          {
+            "output": "g",
+            "alternatives": []
+          },
+          {
+            "output": "y",
+            "alternatives": []
+          },
+          {
+            "output": "n",
+            "alternatives": []
+          },
+          {
+            "output": "e",
+            "alternatives": []
+          },
+          {
+            "output": "o",
+            "alternatives": []
+          },
+          {
+            "output": "i",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "z",
+            "alternatives": []
+          },
+          {
+            "output": "x",
+            "alternatives": []
+          },
+          {
+            "output": "m",
+            "alternatives": []
+          },
+          {
+            "output": "c",
+            "alternatives": []
+          },
+          {
+            "output": "v",
+            "alternatives": []
+          },
+          {
+            "output": "k",
+            "alternatives": []
+          },
+          {
+            "output": "l",
+            "alternatives": []
+          }
+        ]
+      ],
+      "filename": "workman-iphone.ortholayout",
+      "download_url": "/ortholinear/layouts/workman-iphone.ortholayout"
+    },
+    {
+      "slug": "programmer-symbols",
+      "title": "Programmer QWERTY (Code Symbols on Hold)",
+      "seo_title": "Programmer Coding Keyboard Layout for iPhone & iPad (.ortholayout)",
+      "description": "Free coding keyboard layout for iPhone and iPad. Keep standard QWERTY letters on tap, and hold any letter for brackets, braces, pipes, slashes, and operators without leaving the letter page.",
+      "category": "Developers & Power Users",
+      "language": "english",
+      "language_label": "English",
+      "grid_label": "10 · 9 · 7 keys + 26 code holds",
+      "app_store_url": "https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?ppid=7de0451a-6cc2-4371-b875-d9eeab63b4df&pt=126383357&ct=layouts&mt=8",
+      "summary": "Standard QWERTY on tap, with every coding symbol — () [] {} <> / \\ | ; : _ - = + ! @ # $ % ^ & * — one short hold away on the letter page.",
+      "why": "Replying to a PR, running a terminal command in Blink/Termius, or writing Markdown on an iPhone usually means bouncing between three symbol pages. This layout maps symbols onto logical letter holds (with visible corner hints) so you stay on the letter grid.",
+      "highlights": [
+        "Top row holds map directly to shifted number symbols (! @ # $ % ^ & * ( ))",
+        "Middle row holds provide ~ - _ = + [ ] { }",
+        "Bottom row holds provide \\ | ; : ' \" / plus < and > on C/V",
+        "Zero network access — safe for SSH, API tokens, and private repos"
+      ],
+      "rows": [
+        [
+          {
+            "output": "q",
+            "alternatives": [
+              "!"
+            ]
+          },
+          {
+            "output": "w",
+            "alternatives": [
+              "@"
+            ]
+          },
+          {
+            "output": "e",
+            "alternatives": [
+              "#"
+            ]
+          },
+          {
+            "output": "r",
+            "alternatives": [
+              "$"
+            ]
+          },
+          {
+            "output": "t",
+            "alternatives": [
+              "%"
+            ]
+          },
+          {
+            "output": "y",
+            "alternatives": [
+              "^"
+            ]
+          },
+          {
+            "output": "u",
+            "alternatives": [
+              "&"
+            ]
+          },
+          {
+            "output": "i",
+            "alternatives": [
+              "*"
+            ]
+          },
+          {
+            "output": "o",
+            "alternatives": [
+              "("
+            ]
+          },
+          {
+            "output": "p",
+            "alternatives": [
+              ")"
+            ]
+          }
+        ],
+        [
+          {
+            "output": "a",
+            "alternatives": [
+              "~",
+              "`"
+            ]
+          },
+          {
+            "output": "s",
+            "alternatives": [
+              "-"
+            ]
+          },
+          {
+            "output": "d",
+            "alternatives": [
+              "_"
+            ]
+          },
+          {
+            "output": "f",
+            "alternatives": [
+              "="
+            ]
+          },
+          {
+            "output": "g",
+            "alternatives": [
+              "+"
+            ]
+          },
+          {
+            "output": "h",
+            "alternatives": [
+              "["
+            ]
+          },
+          {
+            "output": "j",
+            "alternatives": [
+              "]"
+            ]
+          },
+          {
+            "output": "k",
+            "alternatives": [
+              "{"
+            ]
+          },
+          {
+            "output": "l",
+            "alternatives": [
+              "}"
+            ]
+          }
+        ],
+        [
+          {
+            "output": "z",
+            "alternatives": [
+              "\\"
+            ]
+          },
+          {
+            "output": "x",
+            "alternatives": [
+              "|"
+            ]
+          },
+          {
+            "output": "c",
+            "alternatives": [
+              ";",
+              "<"
+            ]
+          },
+          {
+            "output": "v",
+            "alternatives": [
+              ":",
+              ">"
+            ]
+          },
+          {
+            "output": "b",
+            "alternatives": [
+              "'"
+            ]
+          },
+          {
+            "output": "n",
+            "alternatives": [
+              "\""
+            ]
+          },
+          {
+            "output": "m",
+            "alternatives": [
+              "/",
+              "?"
+            ]
+          }
+        ]
+      ],
+      "filename": "programmer-symbols.ortholayout",
+      "download_url": "/ortholinear/layouts/programmer-symbols.ortholayout"
+    },
+    {
+      "slug": "one-handed-right-thumb",
+      "title": "Right-Thumb Frequency Grid (9–9–8)",
+      "seo_title": "One-Handed Right-Thumb Keyboard Layout for iPhone (.ortholayout)",
+      "description": "Free one-handed right-thumb English layout for iPhone. Places the highest-frequency English letters on the right side for effortless single-hand typing.",
+      "category": "One-Handed & Ergonomic",
+      "language": "english",
+      "language_label": "English",
+      "grid_label": "9 · 9 · 8 keys",
+      "app_store_url": "https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?ppid=7de0451a-6cc2-4371-b875-d9eeab63b4df&pt=126383357&ct=layouts&mt=8",
+      "summary": "Clusters the most common English letters (E, T, A, O, I, N, S, R, H) on the right half of the screen so your right thumb barely has to cross the phone.",
+      "why": "Modern iPhones are too wide for comfortable one-handed typing on standard QWERTY (where E, A, S, T, R all sit on the far left). Moving frequent letters to the right side cuts thumb travel dramatically while keeping every key big and square.",
+      "highlights": [
+        "Top 10 English letters grouped in the comfortable right-thumb arc",
+        "Rare letters (Q, Z, X, J, K) tucked to the far left edge",
+        "9 keys max per row for generous hit targets while walking or commuting",
+        "100% offline — glide typing and suggestions adapt automatically"
+      ],
+      "rows": [
+        [
+          {
+            "output": "q",
+            "alternatives": []
+          },
+          {
+            "output": "x",
+            "alternatives": []
+          },
+          {
+            "output": "w",
+            "alternatives": []
+          },
+          {
+            "output": "f",
+            "alternatives": []
+          },
+          {
+            "output": "u",
+            "alternatives": []
+          },
+          {
+            "output": "d",
+            "alternatives": []
+          },
+          {
+            "output": "r",
+            "alternatives": []
+          },
+          {
+            "output": "t",
+            "alternatives": []
+          },
+          {
+            "output": "e",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "z",
+            "alternatives": []
+          },
+          {
+            "output": "j",
+            "alternatives": []
+          },
+          {
+            "output": "v",
+            "alternatives": []
+          },
+          {
+            "output": "c",
+            "alternatives": []
+          },
+          {
+            "output": "l",
+            "alternatives": []
+          },
+          {
+            "output": "h",
+            "alternatives": []
+          },
+          {
+            "output": "n",
+            "alternatives": []
+          },
+          {
+            "output": "a",
+            "alternatives": []
+          },
+          {
+            "output": "o",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "k",
+            "alternatives": []
+          },
+          {
+            "output": "b",
+            "alternatives": []
+          },
+          {
+            "output": "p",
+            "alternatives": []
+          },
+          {
+            "output": "g",
+            "alternatives": []
+          },
+          {
+            "output": "y",
+            "alternatives": []
+          },
+          {
+            "output": "m",
+            "alternatives": []
+          },
+          {
+            "output": "s",
+            "alternatives": []
+          },
+          {
+            "output": "i",
+            "alternatives": []
+          }
+        ]
+      ],
+      "filename": "one-handed-right-thumb.ortholayout",
+      "download_url": "/ortholinear/layouts/one-handed-right-thumb.ortholayout"
+    },
+    {
+      "slug": "one-handed-left-thumb",
+      "title": "Left-Thumb Frequency Grid (9–9–8)",
+      "seo_title": "One-Handed Left-Thumb Keyboard Layout for iPhone (.ortholayout)",
+      "description": "Free left-handed English keyboard layout for iPhone. Places the highest-frequency English letters on the left side for effortless single-hand typing.",
+      "category": "One-Handed & Ergonomic",
+      "language": "english",
+      "language_label": "English",
+      "grid_label": "9 · 9 · 8 keys",
+      "app_store_url": "https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?ppid=7de0451a-6cc2-4371-b875-d9eeab63b4df&pt=126383357&ct=layouts&mt=8",
+      "summary": "Mirror image of the Right-Thumb Frequency Grid: puts E, T, A, O, I, N, S, R, H directly under your left thumb for relaxed one-handed typing.",
+      "why": "Built for left-handed iPhone users or anyone holding coffee in their right hand. Keeps every key wide and square while pulling the letters you tap 80% of the time into your left thumb's natural sweep.",
+      "highlights": [
+        "Top 10 English letters anchored on the left side of the grid",
+        "Rare letters (Q, Z, X, J, K) moved to the far right edge",
+        "Straight 9–9–8 rows — no cramped 10-key top row",
+        "Fully editable in Layout Workshop if you want to customize individual keys"
+      ],
+      "rows": [
+        [
+          {
+            "output": "e",
+            "alternatives": []
+          },
+          {
+            "output": "t",
+            "alternatives": []
+          },
+          {
+            "output": "r",
+            "alternatives": []
+          },
+          {
+            "output": "d",
+            "alternatives": []
+          },
+          {
+            "output": "u",
+            "alternatives": []
+          },
+          {
+            "output": "f",
+            "alternatives": []
+          },
+          {
+            "output": "w",
+            "alternatives": []
+          },
+          {
+            "output": "x",
+            "alternatives": []
+          },
+          {
+            "output": "q",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "o",
+            "alternatives": []
+          },
+          {
+            "output": "a",
+            "alternatives": []
+          },
+          {
+            "output": "n",
+            "alternatives": []
+          },
+          {
+            "output": "h",
+            "alternatives": []
+          },
+          {
+            "output": "l",
+            "alternatives": []
+          },
+          {
+            "output": "c",
+            "alternatives": []
+          },
+          {
+            "output": "v",
+            "alternatives": []
+          },
+          {
+            "output": "j",
+            "alternatives": []
+          },
+          {
+            "output": "z",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "i",
+            "alternatives": []
+          },
+          {
+            "output": "s",
+            "alternatives": []
+          },
+          {
+            "output": "m",
+            "alternatives": []
+          },
+          {
+            "output": "y",
+            "alternatives": []
+          },
+          {
+            "output": "g",
+            "alternatives": []
+          },
+          {
+            "output": "p",
+            "alternatives": []
+          },
+          {
+            "output": "b",
+            "alternatives": []
+          },
+          {
+            "output": "k",
+            "alternatives": []
+          }
+        ]
+      ],
+      "filename": "one-handed-left-thumb.ortholayout",
+      "download_url": "/ortholinear/layouts/one-handed-left-thumb.ortholayout"
+    },
+    {
+      "slug": "ukrainian-wide",
+      "title": "Українська Широка (11–11–9, ї на і)",
+      "seo_title": "Wide Ukrainian iPhone Keyboard Layout — Bigger Keys (.ortholayout)",
+      "description": "Free wide Ukrainian keyboard layout for iPhone and iPad. Moves Ї onto long-press І and Ґ onto long-press Г for a wider 11-column top row, offline glide typing, and zero tracking.",
+      "category": "Languages & Bilingual",
+      "language": "ukrainian",
+      "language_label": "Українська (Ukrainian)",
+      "grid_label": "11 · 11 · 9 keys",
+      "app_store_url": "https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?ppid=3081b6d5-cef5-4314-b07c-8d6a2e3101a9&pt=126383357&ct=layouts&mt=8",
+      "summary": "Wider Ukrainian ЙЦУКЕН with Ї on long-press І and Ґ on long-press Г, freeing up horizontal space across the entire top row.",
+      "why": "Ukrainian's 33-letter alphabet forces 12 cramped keys onto the top row of stock iOS keyboards. Moving Ї onto long-press І (alongside Ґ on Г) immediately widens every top-row key by 9% while keeping every single Ukrainian letter reachable.",
+      "highlights": [
+        "Full 33-letter Ukrainian alphabet — hold Г for Ґ and І for Ї",
+        "11 keys on the top row instead of 12 for noticeably wider touch targets",
+        "Offline Ukrainian glide typing + tap-only suggestions + wrong-layout auto-fix (ghbdsn → привіт)",
+        "Zero network requests, no Full Access"
+      ],
+      "rows": [
+        [
+          {
+            "output": "й",
+            "alternatives": []
+          },
+          {
+            "output": "ц",
+            "alternatives": []
+          },
+          {
+            "output": "у",
+            "alternatives": []
+          },
+          {
+            "output": "к",
+            "alternatives": []
+          },
+          {
+            "output": "е",
+            "alternatives": []
+          },
+          {
+            "output": "н",
+            "alternatives": []
+          },
+          {
+            "output": "г",
+            "alternatives": [
+              "ґ"
+            ]
+          },
+          {
+            "output": "ш",
+            "alternatives": []
+          },
+          {
+            "output": "щ",
+            "alternatives": []
+          },
+          {
+            "output": "з",
+            "alternatives": []
+          },
+          {
+            "output": "х",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "ф",
+            "alternatives": []
+          },
+          {
+            "output": "і",
+            "alternatives": [
+              "ї"
+            ]
+          },
+          {
+            "output": "в",
+            "alternatives": []
+          },
+          {
+            "output": "а",
+            "alternatives": []
+          },
+          {
+            "output": "п",
+            "alternatives": []
+          },
+          {
+            "output": "р",
+            "alternatives": []
+          },
+          {
+            "output": "о",
+            "alternatives": []
+          },
+          {
+            "output": "л",
+            "alternatives": []
+          },
+          {
+            "output": "д",
+            "alternatives": []
+          },
+          {
+            "output": "ж",
+            "alternatives": []
+          },
+          {
+            "output": "є",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "я",
+            "alternatives": []
+          },
+          {
+            "output": "ч",
+            "alternatives": []
+          },
+          {
+            "output": "с",
+            "alternatives": []
+          },
+          {
+            "output": "м",
+            "alternatives": []
+          },
+          {
+            "output": "и",
+            "alternatives": []
+          },
+          {
+            "output": "т",
+            "alternatives": []
+          },
+          {
+            "output": "ь",
+            "alternatives": []
+          },
+          {
+            "output": "б",
+            "alternatives": []
+          },
+          {
+            "output": "ю",
+            "alternatives": []
+          }
+        ]
+      ],
+      "filename": "ukrainian-wide.ortholayout",
+      "download_url": "/ortholinear/layouts/ukrainian-wide.ortholayout"
+    },
+    {
+      "slug": "german-qwertz-wide",
+      "title": "Deutsch Breit QWERTZ (10–9–7)",
+      "seo_title": "Big Keys German QWERTZ iPhone Keyboard Layout (.ortholayout)",
+      "description": "Free wide German QWERTZ keyboard layout for iPhone and iPad. Places ä, ö, ü, and ß on long-press so German keys are as wide as English — 100% offline, no Full Access.",
+      "category": "Languages & Bilingual",
+      "language": "german",
+      "language_label": "Deutsch (German)",
+      "grid_label": "10 · 9 · 7 keys",
+      "app_store_url": "https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?pt=126383357&ct=layouts&mt=8",
+      "summary": "Wider German QWERTZ that puts ä, ö, ü, and ß on long-press of a, o, u, and s — shrinking the grid from 11 columns down to 10–9–7 for bigger thumb targets.",
+      "why": "Dedicated umlaut keys make standard German phone keyboards 10–18% narrower per key than English. Tucking ä, ö, ü, and ß onto long-press (with clear corner hints) gives German speakers big, roomy keys.",
+      "highlights": [
+        "Authentic German QWERTZ order (Y and Z in German positions)",
+        "Hold A→Ä, O→Ö, U→Ü, S→ß — small corner hints remind you where each accent lives",
+        "10–9–7 grid gives up to 18% wider keys on the middle row",
+        "On-device German word suggestions via UITextChecker, zero tracking"
+      ],
+      "rows": [
+        [
+          {
+            "output": "q",
+            "alternatives": []
+          },
+          {
+            "output": "w",
+            "alternatives": []
+          },
+          {
+            "output": "e",
+            "alternatives": []
+          },
+          {
+            "output": "r",
+            "alternatives": []
+          },
+          {
+            "output": "t",
+            "alternatives": []
+          },
+          {
+            "output": "z",
+            "alternatives": []
+          },
+          {
+            "output": "u",
+            "alternatives": [
+              "ü"
+            ]
+          },
+          {
+            "output": "i",
+            "alternatives": []
+          },
+          {
+            "output": "o",
+            "alternatives": [
+              "ö"
+            ]
+          },
+          {
+            "output": "p",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "a",
+            "alternatives": [
+              "ä"
+            ]
+          },
+          {
+            "output": "s",
+            "alternatives": [
+              "ß"
+            ]
+          },
+          {
+            "output": "d",
+            "alternatives": []
+          },
+          {
+            "output": "f",
+            "alternatives": []
+          },
+          {
+            "output": "g",
+            "alternatives": []
+          },
+          {
+            "output": "h",
+            "alternatives": []
+          },
+          {
+            "output": "j",
+            "alternatives": []
+          },
+          {
+            "output": "k",
+            "alternatives": []
+          },
+          {
+            "output": "l",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "y",
+            "alternatives": []
+          },
+          {
+            "output": "x",
+            "alternatives": []
+          },
+          {
+            "output": "c",
+            "alternatives": []
+          },
+          {
+            "output": "v",
+            "alternatives": []
+          },
+          {
+            "output": "b",
+            "alternatives": []
+          },
+          {
+            "output": "n",
+            "alternatives": []
+          },
+          {
+            "output": "m",
+            "alternatives": []
+          }
+        ]
+      ],
+      "filename": "german-qwertz-wide.ortholayout",
+      "download_url": "/ortholinear/layouts/german-qwertz-wide.ortholayout"
+    },
+    {
+      "slug": "polish-wide",
+      "title": "Polski Szeroki QWERTY (10–9–7)",
+      "seo_title": "Big Keys Polish iPhone Keyboard Layout (.ortholayout)",
+      "description": "Free wide Polish QWERTY keyboard layout for iPhone and iPad with all 9 Polish diacritics (ą ć ę ł ń ó ś ź ż) on intuitive long-press keys and zero tracking.",
+      "category": "Languages & Bilingual",
+      "language": "polish",
+      "language_label": "Polski (Polish)",
+      "grid_label": "10 · 9 · 7 keys",
+      "app_store_url": "https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?pt=126383357&ct=layouts&mt=8",
+      "summary": "Clean 10–9–7 Polish QWERTY with all nine Polish diacritics (ą ć ę ł ń ó ś ź ż) mapped onto intuitive long-press holds and straight ortholinear rows.",
+      "why": "Gives Polish iPhone users equal-width straight keys with generous height up to 88 pt, clear corner hints for every diacritic, and zero Full Access.",
+      "highlights": [
+        "Complete Polish alphabet: hold a→ą, c→ć, e→ę, l→ł, n→ń, o→ó, s→ś, z→ź/ż",
+        "Clean 10–9–7 grid with zero cramped edge punctuation",
+        "On-device Polish suggestions via iOS UITextChecker",
+        "100% offline, no analytics, MIT open source"
+      ],
+      "rows": [
+        [
+          {
+            "output": "q",
+            "alternatives": []
+          },
+          {
+            "output": "w",
+            "alternatives": []
+          },
+          {
+            "output": "e",
+            "alternatives": [
+              "ę"
+            ]
+          },
+          {
+            "output": "r",
+            "alternatives": []
+          },
+          {
+            "output": "t",
+            "alternatives": []
+          },
+          {
+            "output": "y",
+            "alternatives": []
+          },
+          {
+            "output": "u",
+            "alternatives": []
+          },
+          {
+            "output": "i",
+            "alternatives": []
+          },
+          {
+            "output": "o",
+            "alternatives": [
+              "ó"
+            ]
+          },
+          {
+            "output": "p",
+            "alternatives": []
+          }
+        ],
+        [
+          {
+            "output": "a",
+            "alternatives": [
+              "ą"
+            ]
+          },
+          {
+            "output": "s",
+            "alternatives": [
+              "ś"
+            ]
+          },
+          {
+            "output": "d",
+            "alternatives": []
+          },
+          {
+            "output": "f",
+            "alternatives": []
+          },
+          {
+            "output": "g",
+            "alternatives": []
+          },
+          {
+            "output": "h",
+            "alternatives": []
+          },
+          {
+            "output": "j",
+            "alternatives": []
+          },
+          {
+            "output": "k",
+            "alternatives": []
+          },
+          {
+            "output": "l",
+            "alternatives": [
+              "ł"
+            ]
+          }
+        ],
+        [
+          {
+            "output": "z",
+            "alternatives": [
+              "ż",
+              "ź"
+            ]
+          },
+          {
+            "output": "x",
+            "alternatives": []
+          },
+          {
+            "output": "c",
+            "alternatives": [
+              "ć"
+            ]
+          },
+          {
+            "output": "v",
+            "alternatives": []
+          },
+          {
+            "output": "b",
+            "alternatives": []
+          },
+          {
+            "output": "n",
+            "alternatives": [
+              "ń"
+            ]
+          },
+          {
+            "output": "m",
+            "alternatives": []
+          }
+        ]
+      ],
+      "filename": "polish-wide.ortholayout",
+      "download_url": "/ortholinear/layouts/polish-wide.ortholayout"
+    }
+  ]
+}

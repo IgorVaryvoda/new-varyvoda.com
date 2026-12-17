@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ $desc := .Params.description | default .Description }}
+  <title>{{ .Title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <meta name="theme-color" content="#1f6e61">
+  <meta name="author" content="Igor Varyvoda">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="https://www.varyvoda.com/images/posts/ortholinear-a-keyboard-for-big-thumbs.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ .Title }}">
+  <meta name="twitter:description" content="{{ $desc }}">
+  <meta name="twitter:image" content="https://www.varyvoda.com/images/posts/ortholinear-a-keyboard-for-big-thumbs.jpg">
+  <meta name="apple-itunes-app" content="app-id=6808996711, affiliate-data=pt=126383357&ct=layouts">
+  <link rel="preload" href="/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+  {{ $fonts := resources.Get "css/fonts.css" }}
+  {{ $shared := resources.Get "css/custom.css" }}
+  {{ $css := slice $fonts $shared | resources.Concat "css/ortholinear-layouts-base.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ block "schema" . }}{{ end }}
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --surface: #fbf9f4;
+      --key-bg: #ffffff;
+      --ink: #15201e;
+      --muted: #4f5e5a;
+      --accent: #1f6e61;
+      --accent-soft: rgba(31, 110, 97, 0.11);
+      --border: rgba(21, 32, 30, 0.13);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141a1a;
+        --surface: #1b2323;
+        --key-bg: #232d2d;
+        --ink: #f1efe9;
+        --muted: #9eb0ab;
+        --accent: #38a896;
+        --accent-soft: rgba(56, 168, 150, 0.16);
+        --border: rgba(241, 239, 233, 0.13);
+      }
+    }
+    * { box-sizing: border-box; }
+    body.ortho-layouts-page {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Geologica", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    .ol-wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .ol-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 20px 24px; max-width: 1040px; margin: 0 auto;
+    }
+    .ol-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); font-weight: 700; font-size: 19px; letter-spacing: -0.02em;
+    }
+    .ol-mark {
+      display: grid; grid-template-columns: repeat(3, 7px); gap: 3px;
+      padding: 6px; border-radius: 9px; background: var(--accent);
+    }
+    .ol-mark span { width: 7px; height: 7px; border-radius: 2px; background: #fbf9f4; display: block; }
+    .ol-nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
+    .ol-nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .ol-nav a[aria-current], .ol-nav a:hover { color: var(--ink); }
+
+    .ol-crumbs { font-size: 13px; color: var(--muted); margin: 8px 0 18px; }
+    .ol-crumbs a { color: var(--muted); text-decoration: none; }
+    .ol-crumbs a:hover { color: var(--ink); }
+
+    .ol-hero { padding: 18px 0 36px; }
+    .ol-kicker {
+      display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-soft); padding: 4px 11px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .ol-hero h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; letter-spacing: -0.028em; margin: 0 0 14px; }
+    .ol-lead { font-size: 17px; color: var(--muted); max-width: 64ch; margin: 0 0 24px; }
+    .ol-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .ol-btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; background: var(--accent); color: #fff;
+      text-decoration: none; font-weight: 600; font-size: 15px;
+    }
+    .ol-btn-primary:hover { opacity: 0.92; }
+    .ol-btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 17px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); text-decoration: none; font-weight: 500; font-size: 14px;
+    }
+    .ol-meta {
+      display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 18px 0 0; font-size: 13px; color: var(--muted);
+    }
+    .ol-meta strong { color: var(--ink); }
+
+    /* Visual Keyboard Diagram */
+    .ortho-kb {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px; display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+    .ortho-kb-compact { padding: 10px; gap: 5px; border-radius: 14px; box-shadow: none; }
+    .ortho-kb-row {
+      display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 6px;
+    }
+    .ortho-kb-compact .ortho-kb-row { gap: 4px; }
+    .ortho-kb-key {
+      position: relative; background: var(--key-bg); border: 1px solid var(--border);
+      border-radius: 10px; min-height: 58px; display: flex; align-items: center; justify-content: center;
+      font-weight: 600; font-size: 20px; color: var(--ink);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .ortho-kb-compact .ortho-kb-key { min-height: 36px; border-radius: 7px; font-size: 13px; }
+    .ortho-kb-hint {
+      position: absolute; top: 4px; right: 5px;
+      font-size: 10px; font-weight: 600; color: var(--accent); line-height: 1;
+      max-width: calc(100% - 8px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .ortho-kb-compact .ortho-kb-hint { font-size: 8px; top: 2px; right: 3px; }
+
+    /* Gallery Cards */
+    .ol-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    @media (max-width: 780px) { .ol-grid { grid-template-columns: 1fr; } }
+    .ol-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; display: flex; flex-direction: column; gap: 12px;
+      text-decoration: none; color: inherit; transition: border-color 0.15s ease;
+    }
+    .ol-card:hover { border-color: var(--accent); }
+    .ol-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .ol-card-cat { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+    .ol-card-grid { font-size: 12px; color: var(--muted); }
+    .ol-card h2 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+    .ol-card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .ol-card-foot { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: var(--accent); }
+
+    .ol-two-col { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; margin: 36px 0; }
+    @media (max-width: 820px) { .ol-two-col { grid-template-columns: 1fr; } }
+    .ol-panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .ol-panel h2 { margin: 0 0 12px; font-size: 20px; letter-spacing: -0.02em; }
+    .ol-panel p { margin: 0 0 14px; font-size: 15px; color: var(--muted); }
+    .ol-panel ul, .ol-panel ol { margin: 0; padding-left: 20px; font-size: 15px; color: var(--muted); }
+    .ol-panel li { margin-bottom: 8px; }
+
+    .ol-cta-box {
+      background: var(--surface); border: 1px solid var(--accent); border-radius: 18px;
+      padding: 28px; margin: 40px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .ol-cta-box h2 { margin: 0 0 6px; font-size: 22px; }
+    .ol-cta-box p { margin: 0; color: var(--muted); font-size: 15px; max-width: 58ch; }
+
+    .ol-footer {
+      border-top: 1px solid var(--border); padding: 32px 24px; max-width: 1040px; margin: 28px auto 0;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted);
+    }
+    .ol-footer a { color: var(--ink); text-decoration: none; }
+    .ol-footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  </style>
+</head>
+<body class="ortho-layouts-page">
+  {{ partial "ios-fallback-banner.html" (dict "appId" "6808996711" "name" "Ortholinear Keyboard" "tagline" "Import free .ortholayout files · 100% offline" "ct" "layouts" "accent" "#1f6e61") }}
+  <header class="ol-header">
+    <a class="ol-brand" href="/ortholinear/">
+      <span class="ol-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+      <span>Ortholinear</span>
+    </a>
+    <nav class="ol-nav" aria-label="Ortholinear">
+      <a href="/ortholinear/">Overview</a>
+      <a href="/ortholinear/layouts/"{{ if eq .Kind "section" }} aria-current="page"{{ else }} aria-current="location"{{ end }}>Free layouts</a>
+      <a href="https://github.com/IgorVaryvoda/Ortholinear/tree/main/docs/layouts">Submit a layout</a>
+      <a href="https://apps.apple.com/us/app/ortholinear-big-keys-keyboard/id6808996711?pt=126383357&ct=layouts&mt=8">App Store</a>
+    </nav>
+  </header>
+  <main class="ol-wrap">{{ block "main" . }}{{ end }}</main>
+  <footer class="ol-footer">
+    <div><a href="/"><strong>Made by Igor Varyvoda</strong></a> · <a href="/ortholinear/">Ortholinear for iPhone &amp; iPad</a></div>
+    <nav aria-label="Footer">
+      <a href="/ortholinear/layouts/">All 12 layouts</a>
+      <a href="https://github.com/IgorVaryvoda/Ortholinear">MIT source</a>
+      <a href="https://github.com/IgorVaryvoda/Ortholinear/blob/main/PRIVACY.md">Privacy</a>
+      <a href="/press-iphone/">Press for iPhone</a>
+    </nav>
+  </footer>
+</body>
+</html>
