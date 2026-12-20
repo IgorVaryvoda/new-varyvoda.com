@@ -67,6 +67,7 @@
     uniform float u_night;
     uniform float u_sunProgress;
     uniform float u_sunScreenY;
+    uniform vec2 u_moon;
     uniform float u_noiseScale;
     uniform sampler2D u_skyline;
     uniform sampler2D u_star_field;
@@ -86,11 +87,9 @@
     #define CAMERA_HEIGHT 1.5
     #define ITERATIONS_RAYMARCH 6
     #define ITERATIONS_NORMAL 16
-    #define RAYMARCH_STEPS 24
+    #define RAYMARCH_STEPS 14
     #define FBM_OCTAVES 4
     #define SUN_SCREEN_X 0.075
-    #define MOON_SCREEN_X 0.70
-    #define MOON_SCREEN_Y 0.80
 
     float hash21(vec2 p) {
       return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -275,16 +274,16 @@
       float radiusSquared = dot(delta, delta);
       float radius = sqrt(radiusSquared);
       float dawn = mix(1.0, 0.35, sunProgress());
-      vec3 sunlight = mix(vec3(1.0, 0.73, 0.42), vec3(1.0, 0.91, 0.76), sunProgress());
+      vec3 sunlight = mix(vec3(1.0, 0.58, 0.25), vec3(1.0, 0.91, 0.76), sunProgress());
 
       // Nested soft lobes merge the source into the atmosphere. A hard disc
       // with a separate faint halo read as a white sticker over the sky.
-      float core = exp(-radiusSquared / (0.025 * 0.025));
+      float core = exp(-radiusSquared / (0.015 * 0.015));
       float bloom = exp(-radiusSquared / (0.072 * 0.072));
       float aureole = exp(-radius * 11.0);
-      float warmField = exp(-radius * 3.0) * dawn;
+      float warmField = exp(-radius * 3.2) * dawn;
       float luminance = dot(color, vec3(0.2126, 0.7152, 0.0722));
-      vec3 dawnCloud = vec3(luminance) * vec3(1.65, 0.90, 0.42);
+      vec3 dawnCloud = vec3(luminance) * vec3(1.42, 0.64, 0.16);
       color = mix(color, dawnCloud, warmField * 0.85);
 
       // A short radial integration through the photographed cloud mask,
@@ -309,7 +308,7 @@
         reach *= smoothstep(0.0, 0.08, delta.y);
         color += sunlight * (scatter / 6.0) * reach * dawn * 0.38;
       }
-      return color + sunlight * (core * 8.0 + bloom * 1.25 + aureole * 0.50);
+      return color + sunlight * (core * 12.0 + bloom * 1.05 + aureole * 0.48);
     }
 
     vec3 coastalAir(vec2 screenUv) {
@@ -516,7 +515,7 @@
       float roadHigh = exp(-abs(height - (0.38 + 0.055 * sin(x * 13.0 + seed * 0.7))) * 21.0);
       float neighbourhood = smoothstep(0.47, 0.69, fbm(vec2(x * 8.0 + seed, height * 6.0)));
       float elevation = (1.0 - smoothstep(0.58, 0.88, height)) * max(roadLow, roadHigh * 0.66);
-      float hillsideOccupied = min(0.58, population * population * density * elevation * mix(0.42, 1.85, neighbourhood));
+      float hillsideOccupied = min(0.70, population * population * density * elevation * mix(0.86, 2.2, neighbourhood));
       float randomKeep = step(1.0 - hillsideOccupied, hash21(cell + seed + 12.4));
       float brightnessVariation = hash21(cell + seed + 16.7);
       float brightness = mix(0.22, 0.62, brightnessVariation * brightnessVariation);
@@ -565,9 +564,9 @@
       vec3 farLights = settlementLights(screenUv, farRidgeAt(screenUv.x), 13.7, 0.95);
       vec3 nearLights = settlementLights(screenUv, nearRidgeAt(screenUv.x), 31.2, 1.18);
       vec3 background = (vec3(4.4, 2.1, 0.62) * farLights.x + vec3(2.2, 2.7, 3.2) * farLights.y
-        + vec3(0.60, 0.30, 0.10) * farLights.z) * farMask * (1.0 - nearMask);
+        + vec3(0.50, 0.20, 0.055) * farLights.z) * farMask * (1.0 - nearMask);
       vec3 foreground = (vec3(6.2, 2.8, 0.75) * nearLights.x + vec3(3.0, 3.6, 4.2) * nearLights.y
-        + vec3(0.80, 0.40, 0.14) * nearLights.z) * nearMask;
+        + vec3(0.64, 0.25, 0.07) * nearLights.z) * nearMask;
 
       // Red aviation beacons on the summit masts, as in the reference photo:
       // one on the right headland's crest, one on the far range's peak.
@@ -614,12 +613,18 @@
       return color / max(nearWeight + farWeight, 0.001);
     }
 
+    float shipPassage() {
+      // Start inside the visible crop on phones, then sail at the same
+      // speed as on desktop, all the way past the right headland.
+      return fract((sceneX(0.70) - 0.43) / 0.65 + iTime / 320.0);
+    }
+
     vec4 cruiseShipSample(vec2 screenUv) {
       // The photographed ship faces right, so give it one slow passage across
       // the bay. Fade it outside the useful part of the frame before wrapping
       // instead of reversing direction or visibly jumping back to the start.
       // The route starts at the middle range's foot and crosses the bay.
-      float passage = fract((iTime + 149.0) / 320.0);
+      float passage = shipPassage();
       float shipX = mix(0.43, 1.08, passage);
       float passageAlpha = smoothstep(0.0, 0.08, passage)
         * (1.0 - smoothstep(0.92, 1.0, passage));
@@ -647,7 +652,7 @@
     }
 
     float cruiseShipSmoke(vec2 screenUv) {
-      float passage = fract((iTime + 149.0) / 320.0);
+      float passage = shipPassage();
       float shipX = mix(0.43, 1.08, passage);
       float passageAlpha = smoothstep(0.0, 0.08, passage)
         * (1.0 - smoothstep(0.92, 1.0, passage));
@@ -687,7 +692,7 @@
       // After dark the liner is its lights: rows of cabin windows across
       // the hull silhouette (the sprite's alpha), mostly sodium-warm with a
       // few cool deck lamps, over a faint glow the windows throw on the hull.
-      float passage = fract((iTime + 149.0) / 320.0);
+      float passage = shipPassage();
       float shipX = mix(0.43, 1.08, passage);
       float passageAlpha = smoothstep(0.0, 0.08, passage)
         * (1.0 - smoothstep(0.92, 1.0, passage));
@@ -763,7 +768,7 @@
         return background;
       }
       if (visibility > 0.001) {
-        float passage = fract((iTime + 149.0) / 320.0);
+        float passage = shipPassage();
         float shipX = mix(0.43, 1.08, passage);
         float astern = shipX + 0.035 - sceneX(screenUv.x);
         float waterY = screenUv.y - (shipWaterline + shipHeight * 0.055);
@@ -840,7 +845,7 @@
         // Under the mirrored texture, a smooth hull-wide glow: in the
         // reference the column is a continuous warm sheet, not a row of
         // mirrored points.
-        float passage = fract((iTime + 149.0) / 320.0);
+        float passage = shipPassage();
         float shipX = mix(0.43, 1.08, passage);
         float passageAlpha = smoothstep(0.0, 0.08, passage) * (1.0 - smoothstep(0.92, 1.0, passage));
         float acrossHull = (sceneX(screenUv.x) - shipX) / 0.040 + sin(screenUv.y * 260.0 + iTime * 1.5) * 0.06;
@@ -918,15 +923,22 @@
       return getWavesBase(position, iterations, wavePhaseShift) + getRipples(position);
     }
 
-    float raymarchWater(vec3 camera, vec3 start, vec3 end, float depth, float wavePhaseShift) {
-      vec3 position = start;
-      vec3 direction = normalize(end - start);
+    float raymarchWater(vec3 start, vec3 ray, float depth, float wavePhaseShift) {
+      // Beyond the foreground a pixel spans many wavelets. Project onto
+      // their mean height there, retaining the animated surface normals.
+      // This also avoids jumping back to the top plane on a march miss.
+      float meanHit = 0.53 * depth / -ray.y;
+      float resolve = smoothstep(0.10, 0.26, -ray.y);
+      if (resolve <= 0.0) return meanHit;
+      float travel = 0.0;
       for (int i = 0; i < RAYMARCH_STEPS; i++) {
+        vec3 position = start + ray * travel;
         float height = getWavesBase(position.xz, ITERATIONS_RAYMARCH, wavePhaseShift) * depth - depth;
-        if (height + 0.01 > position.y) return distance(position, camera);
-        position += direction * (position.y - height);
+        float gap = position.y - height;
+        if (gap < 0.002) break;
+        travel += gap / (0.36 - ray.y);
       }
-      return distance(start, camera);
+      return mix(meanHit, travel, resolve);
     }
 
     vec3 normalAt(vec2 position, float epsilon, float depth, float wavePhaseShift) {
@@ -978,9 +990,12 @@
       vec3 color = mix(horizon, zenith, pow(altitude, 0.72));
 
       vec2 screenUv = dirToScreenUV(direction);
-      if (screenUv.x >= 0.0 && screenUv.x <= 1.0 && screenUv.y >= 0.395 && screenUv.y <= 1.0) {
-        color = mix(color, photoSkyColor(screenUv, detail), u_day_photo_ready * 0.96);
-
+      // A tilted wave can see beyond the camera. Feather the photograph
+      // into the surrounding sky so its rectangular edges never reflect.
+      vec2 outside = max(abs(screenUv - 0.5) - 0.5, 0.0);
+      float coverage = 1.0 - smoothstep(0.0, 0.22, max(outside.x, outside.y));
+      if (coverage > 0.0 && u_day_photo_ready > 0.5) {
+        color = mix(color, photoSkyColor(clamp(screenUv, 0.0, 1.0), detail), coverage * 0.96);
       }
 
       if (detail > 0.5 && u_day_photo_ready < 0.5 && screenUv.x >= 0.0 && screenUv.x <= 1.0 && screenUv.y >= 0.42 && screenUv.y <= 1.0) {
@@ -1026,39 +1041,30 @@
         color += vec3(0.020, 0.015, 0.010) * domes * domeRise;
         // A gibbous moon opposite the day scene's sunrise. It hangs high on
         // the right so its glade lands on open water instead of the ridge.
-        vec2 moonDelta = (screenUv - vec2(MOON_SCREEN_X, MOON_SCREEN_Y))
+        vec2 moonDelta = (screenUv - u_moon)
           * vec2(iResolution.x / iResolution.y, 1.0);
         float moonDistance = length(moonDelta);
         float moonRadius = 0.019;
-        // Reflection rays see a soft lobe, not the hard disc: a wave facet
-        // that happens to mirror the disc otherwise paints a hard-edged
-        // white splat on the water. Real glitter is the disc smeared by
-        // surface roughness, so the mirrored moon is wider and dimmer.
-        float moonDisc = detail > 0.5
-          ? 1.0 - smoothstep(moonRadius * 0.97, moonRadius * 1.05, moonDistance)
-          : exp(-pow(moonDistance / (moonRadius * 1.9), 2.0)) * 0.55;
-        if (moonDisc > 0.001) {
+        // The water has its own specular glints. Only the sky sees the
+        // disc, otherwise a passing swell mirrors a second full moon.
+        float moonDisc = 1.0 - smoothstep(moonRadius * 0.97, moonRadius * 1.05, moonDistance);
+        if (detail > 0.5 && moonDisc > 0.001) {
           // Procedural lunar surface: low-frequency maria darken the basalt
           // plains, finer speckle hints at crater fields, the limb darkens
           // toward the edge and the terminator shades the lower-left.
           vec2 moonSurface = moonDelta / moonRadius;
-          float surface = 1.0;
-          if (detail > 0.5) {
-            // Maria and crater speckle are invisible in wave-broken
-            // reflections - only primary rays pay for the fbm.
-            float maria = fbm(moonSurface * 2.4 + vec2(4.7, 1.3));
-            float craters = fbm(moonSurface * 6.5 + vec2(9.2, 3.8));
-            surface = 1.0
-              - smoothstep(0.38, 0.72, maria) * 0.48
-              - smoothstep(0.52, 0.86, craters) * 0.22;
-          }
+          float maria = fbm(moonSurface * 2.4 + vec2(4.7, 1.3));
+          float craters = fbm(moonSurface * 6.5 + vec2(9.2, 3.8));
+          float surface = 1.0
+            - smoothstep(0.38, 0.72, maria) * 0.48
+            - smoothstep(0.52, 0.86, craters) * 0.22;
           float limb = 1.0 - smoothstep(0.45, 1.0, moonDistance / moonRadius) * 0.45;
           float lit = smoothstep(-0.92, 0.05, dot(moonSurface, normalize(vec2(0.66, 0.52))));
           color += vec3(0.99, 0.98, 0.90) * moonDisc * surface * limb * mix(0.10, 1.0, lit) * 1.6;
         }
         // Fade the halo out over the disc itself so it does not wash the
         // maria contrast back out.
-        float moonHalo = exp(-moonDistance * 21.0) * (1.0 - moonDisc * 0.8);
+        float moonHalo = exp(-moonDistance * 21.0) * (1.0 - moonDisc * detail * 0.8);
         color += vec3(0.30, 0.33, 0.38) * moonHalo * 0.24;
         // The CPU projects real Bright Star Catalogue positions for a
         // 23:00 local sky over Herceg Novi. Keep that screen-space texture
@@ -1093,6 +1099,13 @@
           // A bright moon lowers contrast across a broad patch of sky, not
           // just in the immediate halo around the disc.
           float moonWash = exp(-moonDistance * 5.2);
+          // Pick up the same wisps of cirrus as the daylight photograph.
+          // Blue saturation separates the thin clouds from the clear sky.
+          vec3 skyPhoto = texture2D(u_day_photo, dayPhotoUv(screenUv)).rgb;
+          float cirrus = (1.0 - smoothstep(0.08, 0.32, skyPhoto.b - skyPhoto.r))
+            * smoothstep(0.55, 0.85, screenUv.y) * u_day_photo_ready;
+          color += vec3(0.020, 0.025, 0.036) * cirrus * (0.28 + moonWash);
+          starField *= 1.0 - cirrus * 0.6;
           color += starField * mix(1.0, 0.20, moonWash);
         }
       }
@@ -1157,33 +1170,25 @@
 
       vec3 origin = vec3(iTime * 0.2, CAMERA_HEIGHT, 1.0);
       float highHit = intersectPlane(origin, ray, vec3(0.0), vec3(0.0, 1.0, 0.0));
-      float lowHit = intersectPlane(origin, ray, vec3(0.0, -WATER_DEPTH, 0.0), vec3(0.0, 1.0, 0.0));
       vec3 highPosition = origin + ray * highHit;
-      vec3 lowPosition = origin + ray * lowHit;
       float wavePhaseShift = wavePhaseAt(highPosition.xz, iTime);
-      // The bay lies calmer after dark: half the swell height, so the night
-      // water reads as a dark mirror instead of rolling gray lumps.
-      float waveDepth = WATER_DEPTH * mix(0.65, 0.5, u_night);
-      float distanceToWater = raymarchWater(origin, highPosition, lowPosition, waveDepth, wavePhaseShift);
+      float waveDepth = WATER_DEPTH * mix(0.48, 0.38, u_night);
+      float distanceToWater = highHit + raymarchWater(highPosition, ray, waveDepth, wavePhaseShift);
       vec3 waterPosition = origin + ray * distanceToWater;
-
-      // At grazing rows near the waterline the raymarch distance flickers
-      // per pixel, dithering the fog weight and reflection hits into rows of
-      // dark dashes. Pin the last stretch to the flat plane instead.
       float horizonProximity = 1.0 - smoothstep(0.0, 0.035, 0.395 - screenUv.y);
-      float stableDistance = mix(distanceToWater, highHit, horizonProximity);
 
       float epsilon = max(0.008, distanceToWater * 0.0028);
       vec3 normal = normalAt(waterPosition.xz, epsilon, waveDepth, wavePhaseShift);
       float distanceFlatten = 0.8 * min(1.0, sqrt(distanceToWater * 0.01) * 1.1);
       distanceFlatten = max(distanceFlatten, horizonProximity * 0.95);
-      // Daylight used to flatten normals 58% toward up for a calm-bay look —
-      // which also erased the per-facet fresnel variation that makes sunlit
-      // water sparkle. Keep only a light touch; distance flattening already
-      // handles the far field (M3fGDl port, 2026-07-22).
-      float daylightCalm = (1.0 - u_night) * 0.08;
-      normal = mix(normal, vec3(0.0, 1.0, 0.0), clamp(distanceFlatten + daylightCalm, 0.0, 0.95));
-      normal = mix(normalize(normal), normal, u_night);
+      // Small wind ripples break up the broad swells. Fade their shortest
+      // wavelengths first where perspective packs them into a single row.
+      vec2 windUv = waterPosition.xz * vec2(5.0, 14.0) + vec2(0.34, -0.75) * iTime;
+      float chop = (noise21(windUv) - 0.5) * 0.065
+        + (noise21(windUv * 2.3 + iTime * 0.35) - 0.5) * 0.045
+          * (1.0 - smoothstep(4.0, 9.0, distanceToWater));
+      normal.z += chop * (1.0 - smoothstep(7.0, 15.0, distanceToWater));
+      normal = normalize(mix(normal, vec3(0.0, 1.0, 0.0), distanceFlatten));
 
       // Micro facets live on a SEPARATE normal used only by the sun terms:
       // folding them into the base normal raised fresnel everywhere and
@@ -1210,24 +1215,31 @@
       reflectionDirection.y = abs(reflectionDirection.y);
       // Grazing rows are repainted almost entirely by the fog — computing
       // the full sky/mirror/lights reflection there is wasted work.
-      float fogAmount = 1.0 - exp(-stableDistance * mix(0.013, 0.02, u_night));
+      float fogAmount = 1.0 - exp(-distanceToWater * mix(0.013, 0.02, u_night));
       vec3 reflection = vec3(0.0);
       if (fogAmount < 0.985) {
       reflection = skyColor(reflectionDirection, 0.0);
       vec2 reflectionScreen = dirToScreenUV(reflectionDirection);
-      if (reflectionScreen.x >= 0.0 && reflectionScreen.x <= 1.0 && reflectionScreen.y >= 0.0 && reflectionScreen.y <= 1.0) {
-        // Small unresolved waves soften the land reflection in daylight;
-        // the calmer night surface retains a stronger mirror.
-        float mountainReflection = mountainMask(reflectionScreen);
-        float reflectionWeight = mountainReflection * mix(0.38, 0.92, u_night);
-        reflection = mix(reflection, mountainSurfaceColorFast(reflectionScreen), reflectionWeight);
+      // Unresolved ripples reflect a band of the sky around the crest.
+      // A binary mountain test here draws hard dark strokes across the bay.
+      float belowShore = 0.395 - screenUv.y;
+      if (belowShore < 0.20 && reflectionScreen.y < 0.57) {
+        vec2 ridges = 0.395 + skylineAt(reflectionScreen.x).rg * 0.13;
+        float crest = max(ridges.x, ridges.y);
+        float spread = mix(0.035, 0.018, u_night);
+        float land = 1.0 - smoothstep(crest - spread, crest + spread, reflectionScreen.y);
+        land *= smoothstep(0.0, 0.03, crest - 0.395) * (1.0 - smoothstep(0.06, 0.20, belowShore));
+        if (land > 0.001) {
+          vec2 slope = vec2(clamp(reflectionScreen.x, 0.0, 1.0), min(reflectionScreen.y, crest - 0.002));
+          reflection = mix(reflection, mountainSurfaceColorFast(slope), land * mix(0.48, 0.90, u_night));
+        }
       }
 
       // Reuse the woven ocean geometry for reflected lights, but evaluate it
       // on a slower clock and remove the camera's forward drift. This retains
       // the broken streak shape without making it chase every surface wave.
-      // The whole block only matters at night — skip it in daylight.
-      if (u_night > 0.001) {
+      // Beyond this band even the highest beacon is out of reach.
+      if (u_night > 0.001 && belowShore < 0.18) {
         vec2 lightWavePosition = waterPosition.xz - vec2(iTime * 0.2, 0.0);
         float lightEpsilon = max(0.035, distanceToWater * 0.009);
         vec3 lightNormal = slowLightNormalAt(lightWavePosition, lightEpsilon, waveDepth, iTime * 0.14);
@@ -1247,17 +1259,17 @@
           // because the lights sit a few rows above it; here the reflected
           // point is pulled back toward the horizon so each light smears
           // down into the bay, wobbling and breaking with the surface.
-          float below = 0.395 - screenUv.y;
-          if (below < 0.11) {
-            float columnWobble = sin(screenUv.y * 240.0 + iTime * 0.9) * 0.0018
-              + (fbm(vec2(screenUv.x * 60.0, screenUv.y * 25.0 - iTime * 0.12)) - 0.5) * 0.004;
+          if (belowShore < 0.11) {
+            // Short cross-waves interrupt the columns at different heights.
+            vec2 chopUv = vec2(screenUv.x * 64.0, screenUv.y * 410.0 - iTime * 0.65);
+            float columnWobble = (noise21(chopUv) - 0.5) * (0.003 + 0.12 * belowShore);
             vec2 columnScreen = vec2(
               lightScreen.x + columnWobble,
-              0.3955 + max(lightScreen.y - 0.395, 0.0) * 0.16
+              0.3955 + max(lightScreen.y - 0.395, 0.0) * 0.095
             );
-            float columnBreak = 0.45 + 0.55 * fbm(vec2(screenUv.x * 120.0, screenUv.y * 45.0 + iTime * 0.25));
-            float columnFade = exp(-below * 26.0) * columnBreak;
-            reflection += mountainLightColor(columnScreen) * columnFade * 0.42;
+            float columnBreak = smoothstep(0.20, 0.65, noise21(chopUv * 1.7 + 21.0));
+            float columnFade = exp(-belowShore * 26.0) * columnBreak;
+            reflection += mountainLightColor(columnScreen) * columnFade * 0.60;
           }
         }
       }
@@ -1272,10 +1284,11 @@
       // than the sky above the ridge, so the bay read as a pewter sheet and
       // every swell showed as a gray lump. Only what the surface mirrors
       // (sky, moon, town lights) should carry light after dark.
-      vec3 scatteringBase = mix(vec3(0.0025, 0.022, 0.05), vec3(0.006, 0.007, 0.012), u_night);
-      vec3 scattering = scatteringBase * (0.2 + (waterPosition.y + waveDepth) / waveDepth);
+      vec3 scatteringBase = mix(vec3(0.002, 0.025, 0.062), vec3(0.006, 0.007, 0.012), u_night);
+      float relativeHeight = clamp(1.0 + waterPosition.y / waveDepth, 0.0, 1.0);
+      vec3 scattering = scatteringBase * (0.2 + relativeHeight);
       vec3 color = fresnel * reflection + scattering;
-      vec3 waterBody = mix(vec3(0.003, 0.03, 0.075), vec3(0.004, 0.005, 0.010), u_night);
+      vec3 waterBody = mix(vec3(0.002, 0.040, 0.095), vec3(0.004, 0.005, 0.010), u_night);
       color += waterBody * (1.0 - fresnel) * 0.72;
 
       vec3 moonGlitter = vec3(0.0);
@@ -1285,7 +1298,7 @@
         // hard pinpoint cores on top. The facets, not an airbrushed cone,
         // decide where the glade breaks. Added after the fog so the column
         // stays brightest toward the horizon, as a real glade does.
-        vec2 moonUv = (vec2(MOON_SCREEN_X, MOON_SCREEN_Y) * 2.0 - 1.0) * vec2(iResolution.x / iResolution.y, 1.0);
+        vec2 moonUv = (u_moon * 2.0 - 1.0) * vec2(iResolution.x / iResolution.y, 1.0);
         vec3 moonDir = CAMERA_TILT * normalize(vec3(moonUv, 1.5));
         vec3 moonReflection = normalize(reflect(ray, glintNormal));
         moonReflection.y = abs(moonReflection.y);
@@ -1297,7 +1310,7 @@
         // and the near field thins out: real glitter is densest toward the
         // horizon and sparse at the viewer's feet.
         float bead = smoothstep(0.40, 0.70, fbm(waterPosition.xz * 16.0 + vec2(iTime * 0.6, -iTime * 0.4)));
-        float nearGate = mix(0.22, 1.0, smoothstep(2.0, 18.0, distanceToWater));
+        float nearGate = smoothstep(2.8, 10.0, distanceToWater) * smoothstep(0.04, 0.18, screenUv.y);
         moonGlitter = moonSilver * (pow(moonDot, 90.0) * 0.05 + pow(moonDot, 600.0) * 3.0 * bead) * moonFresnel * nearGate * u_night;
       }
 
@@ -1319,13 +1332,12 @@
         // lobe on top of it turned the water metallic and detached the light
         // from wave orientation. Keep one softer lobe and small HDR glints.
         color += lowSun * (pow(glintDot, 110.0) * 0.10
-          + pow(glintDot, 720.0) * 3.5) * glintFresnel;
+          + pow(glintDot, 720.0) * 3.5) * glintFresnel * smoothstep(0.0, 0.16, screenUv.y);
 
         vec3 refracted = normalize(refract(ray, glintNormal, 0.66));
         float crestGlow = pow(max(0.0, dot(refracted, sunDir)), 16.0);
         float elevationGate = 1.0 - 1.0 / (1.0 + 5.0 * max(0.0, sunDir.y));
         color += vec3(0.5, 0.9, 0.8) * crestGlow * lowSun * 2.4 * elevationGate;
-        float relativeHeight = (waterPosition.y + WATER_DEPTH) / WATER_DEPTH;
         color += vec3(0.01, 0.22, 0.26) * 0.18 * lowSun * (0.3 + relativeHeight) * 0.3 * max(0.0, sunDir.y);
       }
       vec3 fogColor = mix(coastalAir(vec2(screenUv.x, 0.395)) * 0.72,
@@ -1354,28 +1366,26 @@
         color = mix(color, shoreTone, shoreBand * shoreBand * shoreMask * 0.65 * (1.0 - u_night));
       }
 
-      // A faint broad moon glade supplements the night facet glitter.
-      // Daylight uses the reflected sun above and skips this painted field.
+      // A low, broken path of silver beneath the sharper facet glints.
+      // Use the moon's projected azimuth so the path follows the facets
+      // as the viewing angle steepens toward the bottom of the frame.
       if (u_night > 0.001) {
-      float waterProgress = clamp((0.395 - screenUv.y) / 0.395, 0.0, 1.0);
-      float pathDrift = (fbm(vec2(screenUv.y * 15.0, iTime * 0.002)) - 0.5) * mix(0.010, 0.055, waterProgress);
-      float pathWidth = mix(0.028, 0.17, waterProgress);
-      vec2 glintUv = vec2(
-        screenUv.x * 18.0 + waterProgress * 2.6 - iTime * 0.004,
-        screenUv.y * 42.0 + iTime * 0.002
-      );
-      float broadGlints = fbm(glintUv);
-      float fineGlints = fbm(glintUv * vec2(2.15, 1.65) + vec2(-iTime * 0.006, iTime * 0.003));
-      float brokenPath = mix(0.48, 1.0, smoothstep(0.30, 0.74, broadGlints * 0.68 + fineGlints * 0.32));
-      float pathFade = smoothstep(0.01, 0.09, waterProgress) * (1.0 - smoothstep(0.82, 1.0, waterProgress));
-      float gladeCenter = MOON_SCREEN_X - waterProgress * 0.045 + pathDrift * 0.6;
-      float gladeDistance = (screenUv.x - gladeCenter) / (pathWidth * 0.78);
-      float moonGlade = exp(-gladeDistance * gladeDistance * 1.35);
-      // Only a faint painted glade remains under the facet glitter above; the
-      // old 0.17 airbrushed a milky cone over the whole right bay.
-      color += vec3(0.68, 0.72, 0.80) * moonGlade * brokenPath * pathFade * u_night * 0.05;
+        float below = 0.395 - screenUv.y;
+        float center = 0.5 + (u_moon.x - 0.5) * (1.5 - (screenUv.y * 2.0 - 1.0) * 0.141)
+          / (1.5 - (u_moon.y * 2.0 - 1.0) * 0.141);
+        float width = 0.018 + 0.24 * below;
+        float offset = (screenUv.x - center) / width;
+        float path = exp(-offset * offset) * smoothstep(0.0, 0.08, below)
+          * (1.0 - smoothstep(0.20, 0.37, below));
+        vec2 streakUv = vec2(screenUv.x, log(0.07 + below));
+        float streak = fbm(streakUv * vec2(70.0, 115.0) + iTime * vec2(0.23, -0.65));
+        color += vec3(0.68, 0.78, 1.0) * path * u_night
+          * (0.010 + 0.085 * smoothstep(0.48, 0.83, streak));
       }
 
+      // Light falls off toward the viewer where the water reflects less
+      // of the sky. Keep the foreground quiet behind the corner links.
+      color *= mix(0.64, 1.0, smoothstep(0.0, 0.13, screenUv.y));
       color = compositeCruiseShip(screenUv, color);
       float waterLift = 1.0 + 0.13 * sunProgress() * (1.0 - u_night);
       fragmentColor = vec4(acesTonemap(color * mix(1.12, 1.9, u_night) * waterLift), 1.0);
@@ -1397,10 +1407,12 @@
       dayColor = clamp(dayColor, 0.0, 1.0);
 
       float nightNoise = gaussian(noiseSample, 0.0, 0.36);
-      float nightGray = clamp(sourceGray + nightNoise * (1.0 - sourceGray) * 0.030, 0.0, 1.0);
+      float nightGray = clamp(sourceGray + nightNoise * (1.0 - sourceGray) * 0.016, 0.0, 1.0);
       // Deeper indigo duotone: measured R-B was only 12/255 across sky, ridge
       // and water, which reads as gray dusk rather than a moonlit night.
-      vec3 monochrome = mix(vec3(0.010, 0.016, 0.052), vec3(0.80, 0.86, 1.0), nightGray);
+      vec3 monochrome = mix(vec3(0.003, 0.012, 0.048), vec3(0.78, 0.88, 1.0), nightGray);
+      // Cool the midtones without tinting lamp cores or the lunar disc.
+      monochrome += vec3(-0.025, 0.014, 0.085) * nightGray * (1.0 - nightGray) * 3.2;
       float warmHighlight = smoothstep(0.03, 0.36, source.r - source.b) * smoothstep(0.14, 0.62, source.r);
       vec3 nightColor = mix(monochrome, source, warmHighlight * 0.88);
 
@@ -1460,7 +1472,7 @@
   var oceanPosition, oceanResolution, oceanTime, oceanNight, oceanNoiseScale,
     oceanSkyline, oceanStarField, oceanDayPhoto, oceanDayPhotoReady, oceanMountainPhoto,
     oceanMountainPhotoReady, oceanShip, oceanShipReady, oceanRipples,
-    oceanRippleCount, oceanSunProgress, oceanSunScreenY, oceanWaveDirections, oceanNoise;
+    oceanRippleCount, oceanMoon, oceanSunProgress, oceanSunScreenY, oceanWaveDirections, oceanNoise;
 
   function initLocations() {
     oceanPosition = gl.getAttribLocation(oceanProgram, "position");
@@ -1478,6 +1490,7 @@
     oceanShipReady = gl.getUniformLocation(oceanProgram, "u_ship_ready");
     oceanRipples = gl.getUniformLocation(oceanProgram, "u_ripples");
     oceanRippleCount = gl.getUniformLocation(oceanProgram, "u_rippleCount");
+    oceanMoon = gl.getUniformLocation(oceanProgram, "u_moon");
     oceanSunProgress = gl.getUniformLocation(oceanProgram, "u_sunProgress");
     oceanSunScreenY = gl.getUniformLocation(oceanProgram, "u_sunScreenY");
     oceanWaveDirections = gl.getUniformLocation(oceanProgram, "u_waveDirections");
@@ -2077,6 +2090,18 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
   })();
 
+  // Texture decodes often finish in one frame. A paused scene used to
+  // render the whole bay five times on load, including an empty skyline.
+  var textureRefresh = null;
+  var skylineReady = false;
+  function queueTextureRefresh() {
+    if (!skylineReady || textureRefresh !== null) return;
+    textureRefresh = window.requestAnimationFrame(function () {
+      textureRefresh = null;
+      if (frameRequest === null) refreshFrame();
+    });
+  }
+
   var skylineTexture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, skylineTexture);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
@@ -2090,9 +2115,11 @@
     gl.bindTexture(gl.TEXTURE_2D, skylineTexture);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, skylineImage);
-    refreshFrame();
+    skylineReady = true;
+    queueTextureRefresh();
   };
   skylineImage.onerror = function () {
+    contextAvailable = false;
     canvas.classList.add("ambient-canvas-fallback");
   };
   skylineImage.src = canvas.dataset.skyline || "/images/herceg-novi-skyline.png";
@@ -2113,7 +2140,7 @@
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, dayPhotoImage);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     dayPhotoReady = 1;
-    refreshFrame();
+    queueTextureRefresh();
   };
   dayPhotoImage.onerror = function () {
     console.error("atmosphere: day photo failed to load: " + dayPhotoImage.src);
@@ -2146,7 +2173,7 @@
     }
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     mountainPhotoReady = 1;
-    refreshFrame();
+    queueTextureRefresh();
   };
   mountainPhotoImage.onerror = function () {
     console.error("atmosphere: mountain atlas failed to load: " + mountainPhotoImage.src);
@@ -2179,7 +2206,7 @@
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     shipReady = 1;
-    refreshFrame();
+    queueTextureRefresh();
   };
   shipImage.src = "/images/herceg-novi-cruise-ship.png?v=2";
 
@@ -2230,9 +2257,15 @@
     window.requestAnimationFrame(tick);
   }
 
+  // Keep the moon clear of the headline on wide screens. The disc, its
+  // reflection, the first-visit hint and the click target share this anchor.
+  var moon = new Float32Array(2);
+
   function resize() {
     var width = canvas.clientWidth || window.innerWidth;
     var height = canvas.clientHeight || window.innerHeight;
+    moon[0] = width <= 680 ? 0.70 : width < 980 && height < 800 ? 0.89 : 0.82;
+    moon[1] = 1 - Math.max(0.20, Math.min(0.32, 106 / height));
     var pixelRatio = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
     var renderWidth = Math.max(1, Math.round(width * pixelRatio * renderScale));
     var renderHeight = Math.max(1, Math.round(height * pixelRatio * renderScale));
@@ -2316,11 +2349,6 @@
 
   var CAMERA_HEIGHT_JS = 1.5;
 
-  // The visible celestial body doubles as the theme toggle: the sun by day,
-  // the moon by night. Positions mirror the shader's SUN_SCREEN_X/SUN_BASE_Y
-  // and MOON_SCREEN_X/MOON_SCREEN_Y defines (including their aspect
-  // corrections) and must move with them. The hit radius is tap-sized —
-  // well past the discs, still far from where water clicks land.
   function celestialBodyAt(clientX, clientY, time) {
     var bounds = canvas.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return false;
@@ -2328,7 +2356,7 @@
     var uvY = 1 - (clientY - bounds.top) / bounds.height;
     var aspect = bounds.width / bounds.height;
     if (document.documentElement.dataset.theme === "dark") {
-      return Math.hypot((uvX - 0.70) * aspect, uvY - 0.80) < 0.05;
+      return Math.hypot((uvX - moon[0]) * aspect, uvY - moon[1]) < 0.05;
     }
     var progress = Math.min(Math.max((time - 30) / 480, 0), 1);
     progress = progress * progress * (3 - 2 * progress);
@@ -2394,16 +2422,24 @@
     function hideHint() {
       hint.classList.remove("celestial-hint--visible");
       window.clearTimeout(hideTimer);
+      window.removeEventListener("resize", positionHint);
       window.removeEventListener("varyvoda:themechange", hideHint);
     }
 
+    function positionHint() {
+      var dark = document.documentElement.dataset.theme === "dark";
+      hint.style.left = (dark ? moon[0] * 100 : 7.5) + "%";
+      hint.style.top = ((1 - (dark ? moon[1] : 0.512)) * 100) + "%";
+    }
+
     function showHint() {
+      if (!contextAvailable) return;
       var dark = document.documentElement.dataset.theme === "dark";
       hint.textContent = dark ? "Click the moon for daylight" : "Click the sun for nightfall";
       hint.classList.toggle("celestial-hint--moon", dark);
       hint.classList.toggle("celestial-hint--sun", !dark);
-      hint.style.left = (dark ? 70 : 7.5) + "%";
-      hint.style.top = ((1 - (dark ? 0.80 : 0.512)) * 100) + "%";
+      positionHint();
+      window.addEventListener("resize", positionHint);
       hint.classList.add("celestial-hint--visible");
       window.addEventListener("varyvoda:themechange", hideHint);
       hideTimer = window.setTimeout(hideHint, 9000);
@@ -2478,7 +2514,7 @@
   }
 
   function drawFrame(now, sceneTime, animateTheme) {
-    if (!validateProgramOnce()) return;
+    if (!skylineReady || !validateProgramOnce()) return;
     resize();
     var targetNight = document.documentElement.dataset.theme === "dark" ? 1 : 0;
     if (animateTheme) {
@@ -2496,6 +2532,7 @@
     gl.uniform2f(oceanResolution, canvas.width, canvas.height);
     gl.uniform1f(oceanTime, sceneTime);
     gl.uniform1f(oceanNight, nightBlend);
+    gl.uniform2fv(oceanMoon, moon);
     var riseT = Math.min(1, Math.max(0, (sceneTime - 30) / 480));
     var riseProgress = riseT * riseT * (3 - 2 * riseT);
     gl.uniform1f(oceanSunProgress, riseProgress);
@@ -2583,6 +2620,7 @@
     // once it first becomes visible.
     if (!document.hidden && !reducedMotion) startCalibration();
     updateAnimationState(performance.now());
+    if (!document.hidden && (userPaused || reducedMotion)) queueTextureRefresh();
   });
   canvas.addEventListener("webglcontextlost", function (event) {
     event.preventDefault();
@@ -2611,7 +2649,6 @@
   resize();
   if (reducedMotion) {
     calibrated = true;
-    refreshFrame();
   } else if (!document.hidden) {
     startCalibration();
   }

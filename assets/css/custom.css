@@ -176,6 +176,8 @@ body.has-atmosphere::before {
   filter: saturate(0.6) hue-rotate(12deg);
 }
 
+/* Keep the photograph visible until the first frame has a shoreline. */
+.ambient-canvas:not(.shader-ready),
 .ambient-canvas-fallback { visibility: hidden; }
 
 .celestial-hint {

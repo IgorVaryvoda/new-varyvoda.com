@@ -7,7 +7,8 @@
   gap: 1.6rem;
   padding: 0 2rem;
   text-align: center;
-  transform: translateY(-7vh);
+  /* Leave the lower 40% for the water and keep the ridge in view. */
+  margin-bottom: 42svh;
 }
 
 .scene-message::before {
@@ -25,7 +26,7 @@
   max-width: 24ch;
   padding: 0;
   font-family: var(--display);
-  font-size: clamp(3.4rem, 4.4vw, 6.2rem);
+  font-size: clamp(3.4rem, min(4.4vw, 7svh), 6.2rem);
   font-style: normal;
   font-weight: 500;
   line-height: 1.05;
@@ -36,6 +37,8 @@
 .scene-message .scene-sentence::before { content: none; }
 
 .scene-corner {
+  color: var(--ink);
+  text-shadow: 0 1px 3px var(--harbor-deep);
   font-family: var(--display);
   font-size: var(--type-supporting);
   letter-spacing: normal;
@@ -98,7 +101,7 @@
 }
 
 @media (max-width: 900px) {
-  .scene-message { width: min(100%, 70rem); transform: translateY(-6vh); }
+  .scene-message { width: min(100%, 70rem); margin-bottom: 40svh; }
   .career-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .career-strip li + li { border-left: 0; }
   .career-strip li:nth-child(even) { border-left: 1px solid var(--rule); }
@@ -110,7 +113,7 @@
 @media (max-width: 680px) {
   /* Keep the hero footer in flow so enlarged text cannot collide with it. */
   .scene-hero { grid-template-rows: 1fr auto auto; gap: 1.6rem; padding: 4rem 0 2.6rem; }
-  .scene-message { min-width: 0; width: 100%; gap: 1.6rem; padding: 0 0.8rem; transform: none; }
+  .scene-message { min-width: 0; width: 100%; gap: 1.6rem; padding: 0 0.8rem; margin-bottom: 17svh; }
   .scene-message::before { inset-inline: 0; }
   .scene-message .scene-sentence { min-width: 0; width: 100%; max-width: none; font-size: clamp(2.8rem, 8vw, 4rem); }
   /* Keep each phrase together when it fits; enlarged text may wrap inside it. */
@@ -123,9 +126,19 @@
   .career-strip a { min-height: 0; }
 }
 
+/* Short screens have less sky between the navigation and the ridge. */
+@media (max-height: 700px) and (max-width: 680px) {
+  .scene-message { margin-bottom: 20svh; }
+  .celestial-hint--moon { --hint-shift: translate(calc(-100% - 2.5rem), -50%); }
+}
+@media (max-height: 480px) and (min-width: 681px) {
+  .scene-message .scene-sentence { font-size: 3rem; }
+  .celestial-hint--moon { --hint-shift: translate(-30%, 2rem); }
+}
+
 /* Light scene: the last hero line can cross the dark ridge, so the mist
    bank and the letter halo carry the contrast instead of the landscape. */
-:root:not([data-theme="dark"]) .scene-message::before { opacity: 1; }
+:root:not([data-theme="dark"]) .scene-message::before { opacity: 0.45; }
 :root:not([data-theme="dark"]) .scene-message .scene-sentence {
   text-shadow: 0 0 0.12em rgba(238, 246, 247, 0.75), 0 0 0.45em rgba(238, 246, 247, 0.45);
 }
