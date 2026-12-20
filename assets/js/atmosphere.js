@@ -115,8 +115,6 @@
       return value;
     }
 
-    float terrainDetail(vec2 screenUv, float seed, float depthScale);
-
     // cos(0.14) / sin(0.14): the camera tilt never changes, so neither do
     // these matrices — rebuilding them per call paid sin+cos+18 multiplies.
     const mat3 CAMERA_TILT = mat3(
@@ -208,17 +206,13 @@
     }
 
     float mountainLayerMask(vec2 screenUv, float ridge) {
-      float horizon = 0.395;
-      // One-pixel antialiasing: the old 2.25px feather was tuned for the
-      // half-resolution canvas and reads as a fuzzy crest at native res.
+      // Match the flat sea plane seen through CAMERA_TILT. A zero-height
+      // headland must not draw a dark line under the range behind it.
+      float horizon = 0.5 - 0.75 * CAMERA_TILT[2].y / CAMERA_TILT[1].y;
       float aa = 1.0 / iResolution.y;
-      // The horizon is already a perfectly horizontal pixel boundary. Keeping
-      // a soft mask here sends those partial pixels through the sky-edge blend
-      // and creates a pale strip between land and water. Antialias only the
-      // irregular photographed ridge above it.
-      float aboveWater = step(horizon - 2.0 / iResolution.y, screenUv.y);
-      float belowRidge = 1.0 - smoothstep(ridge - aa, ridge + aa, screenUv.y);
-      return aboveWater * belowRidge;
+      float coverage = smoothstep(0.0, aa, ridge - 0.395);
+      return coverage * step(horizon, screenUv.y)
+        * (1.0 - smoothstep(ridge - aa, ridge + aa, screenUv.y));
     }
 
     float nearMountainMask(vec2 screenUv) {
@@ -235,17 +229,30 @@
 
     vec2 dayPhotoUv(vec2 screenUv) {
       float skyHeight = clamp((screenUv.y - 0.395) / 0.605, 0.0, 1.0);
-      return vec2(clamp(sceneX(screenUv.x) + iTime * 0.00004, 0.003, 0.997),
+      return vec2(clamp(sceneX(screenUv.x) + 0.024 * sin(iTime / 600.0), 0.003, 0.997),
         mix(0.535, 0.995, pow(skyHeight, 0.94)));
     }
 
-    vec3 photoSkyColor(vec2 screenUv, float detail) {
+    // A thin bank of wind-sheared cloud above the ridge. The same gaps
+    // transmit stars at night and catch warm light as the sun comes up.
+    float cloudVeil(vec2 uv) {
+      float band = smoothstep(0.46, 0.58, uv.y) * (1.0 - smoothstep(0.74, 0.92, uv.y));
+      if (band <= 0.0) return 0.0;
+      float x = sceneX(uv.x) * 5.2;
+      vec2 p = vec2(x + iTime * 0.007, (uv.y - 0.52) * 17.0 + x * 0.42);
+      float wind = noise21(p * vec2(0.58, 0.32) + vec2(3.1, 4.9));
+      p.y += wind * 1.9;
+      float vapor = fbm(p + vec2(7.4, 2.5));
+      return band * smoothstep(0.45, 0.75, vapor) * smoothstep(0.15, 0.70, wind);
+    }
+
+    vec3 photoSkyColor(vec2 screenUv) {
       float horizon = 0.395;
       float skyHeight = clamp((screenUv.y - horizon) / (1.0 - horizon), 0.0, 1.0);
       vec3 photo = srgbToLinear(texture2D(u_day_photo, dayPhotoUv(screenUv)).rgb) * 1.42;
       float luminance = dot(photo, vec3(0.2126, 0.7152, 0.0722));
       photo = mix(vec3(luminance), photo, 1.10);
-      photo *= mix(1.04, 0.72, skyHeight);
+      photo *= mix(0.96, 0.60, skyHeight);
       float viewX = screenUv.x;
       float leftField = exp(-pow((viewX + 0.035) / 0.48, 2.0));
       float lowerSky = 1.0 - smoothstep(0.24, 0.78, skyHeight);
@@ -283,8 +290,13 @@
       float aureole = exp(-radius * 11.0);
       float warmField = exp(-radius * 3.2) * dawn;
       float luminance = dot(color, vec3(0.2126, 0.7152, 0.0722));
-      vec3 dawnCloud = vec3(luminance) * vec3(1.42, 0.64, 0.16);
-      color = mix(color, dawnCloud, warmField * 0.85);
+      vec3 dawnCloud = vec3(luminance) * vec3(1.50, 0.60, 0.15);
+      color = mix(color, dawnCloud, warmField * 0.88);
+      if (detail > 0.5) {
+        float veil = cloudVeil(screenUv);
+        vec3 light = mix(vec3(1.06, 1.14, 1.20), vec3(2.2, 1.24, 0.55), warmField);
+        color = mix(color, light, veil * 0.42);
+      }
 
       // A short radial integration through the photographed cloud mask,
       // following the screen-space scattering approach in GPU Gems 3 ch.13:
@@ -340,8 +352,8 @@
       // as the sun climbs, rather than a frontal spotlight or a crest stripe.
       vec3 illumination = mix(vec3(1.02, 1.015, 0.98), vec3(1.10, 1.045, 0.96), sunProgress());
       photo *= illumination;
-      float opticalDepth = mix(0.24, 0.085, depth);
-      opticalDepth += exp(-altitude * 38.0) * mix(0.10, 0.045, depth);
+      float opticalDepth = mix(0.45, 0.095, depth);
+      opticalDepth += exp(-altitude * 38.0) * mix(0.23, 0.08, depth);
       float transmission = exp(-opticalDepth);
       return photo * transmission + coastalAir(screenUv) * (1.0 - transmission);
     }
@@ -613,29 +625,7 @@
       return color / max(nearWeight + farWeight, 0.001);
     }
 
-    float shipPassage() {
-      // Start inside the visible crop on phones, then sail at the same
-      // speed as on desktop, all the way past the right headland.
-      return fract((sceneX(0.70) - 0.43) / 0.65 + iTime / 320.0);
-    }
-
-    vec4 cruiseShipSample(vec2 screenUv) {
-      // The photographed ship faces right, so give it one slow passage across
-      // the bay. Fade it outside the useful part of the frame before wrapping
-      // instead of reversing direction or visibly jumping back to the start.
-      // The route starts at the middle range's foot and crosses the bay.
-      float passage = shipPassage();
-      float shipX = mix(0.43, 1.08, passage);
-      float passageAlpha = smoothstep(0.0, 0.08, passage)
-        * (1.0 - smoothstep(0.92, 1.0, passage));
-      float aspect = iResolution.x / iResolution.y;
-      float coverage = aspect >= 1.5 ? 1.0 : max(aspect / 1.5, 0.48);
-      float shipHeight = (0.080 / coverage) * aspect / 2.0;
-      float shipWaterline = 0.390 - 4.0 / iResolution.y;
-      vec2 point = vec2(
-        (sceneX(screenUv.x) - shipX) / 0.040,
-        (screenUv.y - shipWaterline) / shipHeight
-      );
+    vec4 cruiseShipSample(vec2 point, vec3 air) {
       if (abs(point.x) > 1.0 || point.y < 0.0 || point.y > 1.0) {
         return vec4(0.0);
       }
@@ -647,25 +637,12 @@
       vec3 material = srgbToLinear(ship.rgb / max(ship.a, 0.001));
       vec3 light = mix(vec3(1.04, 1.01, 0.93), vec3(1.12, 1.07, 0.98), sunProgress());
       vec3 color = material * light;
-      color = mix(color, coastalAir(screenUv), 0.085);
-      return vec4(color, ship.a * passageAlpha);
+      color = mix(color, air, 0.12);
+      return vec4(color, ship.a);
     }
 
-    float cruiseShipSmoke(vec2 screenUv) {
-      float passage = shipPassage();
-      float shipX = mix(0.43, 1.08, passage);
-      float passageAlpha = smoothstep(0.0, 0.08, passage)
-        * (1.0 - smoothstep(0.92, 1.0, passage));
-      float aspect = iResolution.x / iResolution.y;
-      float coverage = aspect >= 1.5 ? 1.0 : max(aspect / 1.5, 0.48);
-      float shipHeight = (0.080 / coverage) * aspect / 2.0;
-      float shipWaterline = 0.390 - 4.0 / iResolution.y;
-      vec2 point = vec2(
-        (sceneX(screenUv.x) - shipX) / 0.040,
-        (screenUv.y - shipWaterline) / shipHeight
-      );
-
-      vec2 funnel = vec2(-0.39, 0.72);
+    float cruiseShipSmoke(vec2 point) {
+      vec2 funnel = vec2(-0.39, 0.54);
       // The puff field spans a few ship-lengths around the funnel; the rest
       // of the full-width band must not pay for six fbm calls per pixel.
       if (point.x < -2.8 || point.x > 0.8 || point.y < 0.25) return 0.0;
@@ -674,52 +651,24 @@
         float puffIndex = float(index);
         float age = fract(iTime * 0.032 + puffIndex / 6.0);
         vec2 center = funnel + vec2(-age * 1.26, age * 0.72);
-        float spread = mix(0.065, 0.29, age);
+        float spread = mix(0.044, 0.28, age);
         vec2 delta = (point - center) / vec2(spread * 1.55, spread);
         float shape = exp(-dot(delta, delta) * 1.35);
         float breakup = mix(0.58, 1.0, fbm(point * vec2(6.4, 8.2) + vec2(puffIndex * 2.7, -iTime * 0.025)));
         float life = smoothstep(0.0, 0.075, age) * (1.0 - smoothstep(0.58, 1.0, age));
         smoke += shape * breakup * life;
       }
-      return clamp(smoke * 0.12 * passageAlpha, 0.0, 0.18);
+      return min(smoke * 0.15, 0.22);
     }
 
-    vec4 cruiseShipNightLights(vec2 screenUv, float pointWeight) {
-      // rgb: the lit liner. a: hull coverage, so the composite can occlude
-      // the shore lights behind the ship instead of adding on top of them.
-      // pointWeight 0 drops the window points and deck rows: the water
-      // mirror wants only the smooth spill, or it paints a barcode.
-      // After dark the liner is its lights: rows of cabin windows across
-      // the hull silhouette (the sprite's alpha), mostly sodium-warm with a
-      // few cool deck lamps, over a faint glow the windows throw on the hull.
-      float passage = shipPassage();
-      float shipX = mix(0.43, 1.08, passage);
-      float passageAlpha = smoothstep(0.0, 0.08, passage)
-        * (1.0 - smoothstep(0.92, 1.0, passage));
-      float aspect = iResolution.x / iResolution.y;
-      float coverage = aspect >= 1.5 ? 1.0 : max(aspect / 1.5, 0.48);
-      float shipHeight = (0.080 / coverage) * aspect / 2.0;
-      float shipWaterline = 0.390 - 4.0 / iResolution.y;
-      vec2 point = vec2(
-        (sceneX(screenUv.x) - shipX) / 0.040,
-        (screenUv.y - shipWaterline) / shipHeight
-      );
+    // Alpha occludes the shore behind the liner. The warm deck lights
+    // illuminate the pale superstructure and leave the hull in shadow.
+    vec4 cruiseShipNightLights(vec2 point, float shipHeight) {
       // A margin past the hull for the bloom the lit decks throw into the haze.
       if (abs(point.x) > 1.4 || point.y < 0.0 || point.y > 1.35) return vec4(0.0);
       vec2 shipUv = vec2(point.x * 0.5 + 0.5, point.y);
       vec4 shipTexel = texture2D(u_ship, clamp(shipUv, 0.0, 1.0));
       float hull = shipTexel.a * step(abs(point.x), 1.0) * step(point.y, 1.0);
-      // Per Igor's dusk reference: the liner reads as one bright cream-white
-      // mass. Its own lights flood the white superstructure while the dark
-      // hull paint stays dark, so light the sprite's actual paint instead of
-      // drawing lights over a black silhouette. The warm ratio has to be
-      // strong enough to pass the night duotone's warm gate, or the ship
-      // comes out cool gray.
-      // The windows are the light sources. Flooding the sprite's daytime
-      // paint lit the ship from above — its baked daylight shading showed
-      // through. Here the paint only supplies material: a flattened
-      // luminance that says where white superstructure is and where the
-      // dark hull is, so window glow spills onto the one and not the other.
       vec3 paint = srgbToLinear(shipTexel.rgb / max(shipTexel.a, 0.001));
       float material = pow(dot(paint, vec3(0.2126, 0.7152, 0.0722)), 0.6);
       // Simulated through ACES + the duotone: mild warm tones come out
@@ -736,191 +685,164 @@
       vec2 grid = vec2(48.0, 7.0);
       vec2 cell = floor(shipUv * grid);
       vec2 local = fract(shipUv * grid) - 0.5;
-      vec2 cellPx = vec2(0.080 * iResolution.x / coverage / grid.x, shipHeight * iResolution.y / grid.y);
+      vec2 cellPx = vec2(2.0, 1.0) * shipHeight * iResolution.y / grid;
       float pxScale = iResolution.y / 900.0;
       float window = 1.0 - smoothstep(0.30 * pxScale, 1.0 * pxScale, length(local * cellPx));
       float keep = step(0.28, hash21(cell + vec2(3.1, 7.7)));
       float cool = step(0.82, hash21(cell + vec2(9.7, 2.3)));
-      vec3 lights = mix(warm, vec3(0.75, 0.85, 1.0), cool) * window * keep * hull * deck * (0.6 + 0.4 * runs) * 4.5 * pointWeight;
+      vec3 lights = mix(warm, vec3(0.75, 0.85, 1.0), cool) * window * keep * hull * deck * (0.6 + 0.4 * runs) * 4.5;
       // Spill: the windows light the white superstructure around them in
       // soft deck bands; the dark hull reflects almost none of it.
-      lights += warm * material * hull * deck * mix(1.0, 0.7 + 0.3 * rows, pointWeight) * (0.6 + 0.4 * runs) * 3.4;
+      lights += warm * material * hull * deck * (0.7 + 0.3 * rows) * (0.6 + 0.4 * runs) * 3.4;
       // Bloom: the lit superstructure glows into the marine haze, which is
       // what makes it read as one bright object across the bay.
-      vec2 bloomDelta = vec2(point.x * 1.1, (shipUv.y - 0.55) / 0.55);
+      vec2 bloomDelta = vec2(point.x * 1.1, (shipUv.y - 0.33) / 0.48);
       float bloom = exp(-dot(bloomDelta, bloomDelta) * 2.0);
       lights += vec3(0.30, 0.21, 0.13) * bloom * 0.40;
-      return vec4(lights, hull) * passageAlpha;
+      return vec4(lights, hull);
     }
 
     vec3 compositeCruiseShip(vec2 screenUv, vec3 background) {
       if (u_ship_ready <= 0.001) return background;
-      float visibility = 1.0 - u_night;
-      // The ship and its smoke live in a narrow band above the waterline,
-      // its reflection in a band just below. Skipping everything else avoids
-      // evaluating six fbm smoke puffs for every sky and water pixel.
+
+      // Use a single moving coordinate system for the silhouette, smoke,
+      // wake and reflections. The 512x256 photograph has 14 transparent
+      // pixels below the keel. Keep that offset independent of render scale.
       float aspect = iResolution.x / iResolution.y;
-      float coverage = aspect >= 1.5 ? 1.0 : max(aspect / 1.5, 0.48);
-      float shipHeight = (0.080 / coverage) * aspect / 2.0;
-      float shipWaterline = 0.390 - 4.0 / iResolution.y;
-      float reflectionDepth = shipHeight * 1.6;
-      if (screenUv.y < shipWaterline - reflectionDepth || screenUv.y > shipWaterline + shipHeight * 2.2) {
-        return background;
+      float coverage = clamp(aspect / 1.5, 0.48, 1.0);
+      float shipHeight = 0.040 * aspect / coverage;
+      float waterline = 0.382;
+      float y = (screenUv.y - waterline) / shipHeight;
+      if (y < -1.1 || y > 1.7) return background;
+
+      // Start inside the visible crop and fade before wrapping.
+      float passage = fract((sceneX(0.70) - 0.43) / 0.65 + iTime / 320.0);
+      float x = (sceneX(screenUv.x) - mix(0.43, 1.08, passage)) / 0.040;
+      if (x < -3.8 || x > 1.5) return background;
+      float fade = smoothstep(0.0, 0.08, passage) * (1.0 - smoothstep(0.92, 1.0, passage));
+      vec2 point = vec2(x, y + 14.0 / 256.0);
+      vec3 air = coastalAir(screenUv);
+      vec3 color = background;
+
+      // Two foamy arms open from the bow. The stern churn catches light
+      // from the decks at night and fades into the ordinary wave texture.
+      float astern = 0.90 - x;
+      if (astern > 0.0 && abs(y) < 0.27 && screenUv.y < 0.394) {
+        float aa = 0.7 / (shipHeight * iResolution.y);
+        float flecks = noise21(vec2(astern * 23.0 - iTime * 0.9, y * 48.0));
+        float arm = abs(y + astern * 0.014) - astern * 0.038;
+        float foam = 1.0 - smoothstep(0.006, 0.012 + aa, abs(arm + (flecks - 0.5) * 0.032));
+        float churn = exp(-abs(y) / (0.02 + astern * 0.018)) * smoothstep(1.4, 1.9, astern);
+        float wake = (0.32 * foam + 0.38 * churn) * (0.28 + flecks)
+          * (1.0 - smoothstep(0.6, 4.5, astern));
+        vec3 foamColor = mix(air + vec3(0.42), vec3(0.14, 0.17, 0.22), u_night);
+        color = mix(color, foamColor, wake);
       }
-      if (visibility > 0.001) {
-        float passage = shipPassage();
-        float shipX = mix(0.43, 1.08, passage);
-        float astern = shipX + 0.035 - sceneX(screenUv.x);
-        float waterY = screenUv.y - (shipWaterline + shipHeight * 0.055);
-        // A narrow bow wave opens into a fading wake behind the moving
-        // hull. Projected into the distant water plane, it is only a few
-        // pixels deep and never climbs onto the shore.
-        if (astern > 0.0 && astern < 0.18 && abs(waterY) < 0.014 && screenUv.y < 0.394) {
-          float aa = 0.65 / iResolution.y;
-          float width = 0.00045 + astern * 0.015;
-          float arm = abs(waterY + astern * 0.018) - astern * 0.042;
-          float bowWave = 1.0 - smoothstep(width, width + aa, abs(arm));
-          float trail = exp(-abs(waterY + 0.001) / (0.001 + astern * 0.025));
-          float breakup = 0.55 + 0.45 * noise21(vec2(astern * 650.0 - iTime * 0.65, waterY * 1300.0));
-          float fade = (1.0 - smoothstep(0.015, 0.18, astern))
-            * smoothstep(0.0, 0.08, passage) * (1.0 - smoothstep(0.92, 1.0, passage));
-          float wake = (bowWave * 0.16 + trail * 0.045) * breakup * fade * visibility;
-          background = mix(background, coastalAir(screenUv) + vec3(0.22), wake);
-        }
-      }
-      if (screenUv.y >= shipWaterline - 0.0005) {
-        if (visibility > 0.001) {
-          float smoke = cruiseShipSmoke(screenUv) * visibility;
-          // Light warm-gray steam against the dark slope — but a fixed gray is
-          // darker than the sky, so where the plume climbs past the crest it
-          // read as a floating soot blot. Against bright backdrops the tint
-          // becomes a whisper-darker shade of whatever is behind it instead.
-          float backgroundLuminance = dot(background, vec3(0.2126, 0.7152, 0.0722));
-          vec3 smokeTone = mix(vec3(0.34, 0.37, 0.39), background * 0.90 + vec3(0.02),
-            smoothstep(0.30, 0.75, backgroundLuminance));
-          background = mix(background, smokeTone, smoke);
-          vec4 ship = cruiseShipSample(screenUv);
-          ship.a *= visibility;
-          background = mix(background, ship.rgb, ship.a);
+
+      if (y >= 0.0) {
+        if (u_night < 0.999) {
+          float smoke = cruiseShipSmoke(point);
+          float luminance = dot(color, vec3(0.2126, 0.7152, 0.0722));
+          vec3 steam = mix(vec3(0.34, 0.37, 0.39), color * 0.90 + 0.02, smoothstep(0.30, 0.75, luminance));
+          color = mix(color, steam, smoke * (1.0 - u_night));
+          vec4 ship = cruiseShipSample(point, air);
+          color = mix(color, ship.rgb, ship.a * (1.0 - u_night));
         }
         if (u_night > 0.001) {
-          vec4 liner = cruiseShipNightLights(screenUv, 1.0);
-          // The hull is opaque: the shore lights behind it must not shine
-          // through. Cover them with the dark hull first, then add the glow.
-          background = mix(background, vec3(0.006, 0.007, 0.010), liner.a * u_night);
-          background += liner.rgb * u_night;
+          vec4 liner = cruiseShipNightLights(point, shipHeight);
+          color = mix(color, vec3(0.006, 0.007, 0.010), liner.a * u_night);
+          color += liner.rgb * u_night;
         }
-        return background;
+      } else if (abs(x) < 1.4) {
+        // Cross-waves stretch and fragment the image into short horizontal
+        // reflections. Their lateral displacement grows away from the hull.
+        float below = -y;
+        vec2 flow = vec2(sceneX(screenUv.x) * 155.0, screenUv.y * 480.0 - iTime * 0.63);
+        float swell = noise21(flow);
+        float chop = noise21(flow * vec2(1.85, 2.1) + vec2(12.0, iTime * 0.85));
+        float distortion = (swell - 0.5) * 0.70 + (chop - 0.5) * 0.30;
+        float mirrorX = x + distortion * (0.10 + 0.88 * below);
+        float taper = 1.0 - smoothstep(0.0, 1.08, below);
+        float glint = smoothstep(0.12, 0.83, swell * 0.5 + chop * 0.5);
+        if (u_night < 0.999) {
+          vec2 mirror = vec2(mirrorX, 0.055 + below * (0.84 + distortion));
+          vec4 hull = cruiseShipSample(mirror, air);
+          color = mix(color, hull.rgb * 0.70, hull.a * taper * (0.20 + glint * 0.36) * (1.0 - u_night));
+        }
+        if (u_night > 0.001) {
+          // The far side of the water catches the deck lights, not a second
+          // upside-down ship. Vary the spill along the length of the liner.
+          float edge = 1.0 - smoothstep(0.64, 1.0, abs(mirrorX));
+          float windows = noise21(vec2(mirrorX * 9.0, 11.0));
+          float spill = (0.10 + glint * glint * 1.14) * (0.36 + windows);
+          color += vec3(1.0, 0.48, 0.16) * edge * spill * taper * taper * u_night;
+        }
       }
-      // A broken, wave-wobbled reflection seats the hull in the water.
-      float below = (shipWaterline - screenUv.y) / reflectionDepth;
-      float ripple = 0.75 + 0.25 * sin(screenUv.y * 620.0 + screenUv.x * 40.0 + iTime * 2.2);
-      if (visibility > 0.001) {
-        vec2 mirrorUv = vec2(
-          screenUv.x + sin(screenUv.y * 240.0 + iTime * 1.3) * 0.0016,
-          2.0 * shipWaterline - screenUv.y
-        );
-        vec4 shipReflection = cruiseShipSample(mirrorUv);
-        float reflectionFade = (1.0 - below) * (1.0 - below);
-        shipReflection.a *= visibility * reflectionFade * 0.30 * ripple;
-        vec3 reflectionColor = mix(shipReflection.rgb * 0.65, coastalAir(screenUv), 0.20);
-        background = mix(background, reflectionColor, shipReflection.a);
-      }
-      if (u_night > 0.001) {
-        // The reference reflection is a smooth warm column nearly as bright
-        // as the ship: the flood-lit body mirrored, stretched down the
-        // reflection depth, blurred sideways and wobbled so it stays a
-        // column rather than a second ship.
-        vec2 mirrorUv = vec2(
-          screenUv.x + sin(screenUv.y * 260.0 + iTime * 1.5) * 0.0022,
-          shipWaterline + (shipWaterline - screenUv.y) * 0.7
-        );
-        vec2 blur = vec2(5.0 / iResolution.x, 0.0);
-        vec2 smear = vec2(0.0, 3.0 / iResolution.y);
-        vec3 column = cruiseShipNightLights(mirrorUv, 0.0).rgb * 0.30
-          + cruiseShipNightLights(mirrorUv - blur, 0.0).rgb * 0.20
-          + cruiseShipNightLights(mirrorUv + blur, 0.0).rgb * 0.20
-          + cruiseShipNightLights(mirrorUv - smear, 0.0).rgb * 0.15
-          + cruiseShipNightLights(mirrorUv + smear, 0.0).rgb * 0.15;
-        // Under the mirrored texture, a smooth hull-wide glow: in the
-        // reference the column is a continuous warm sheet, not a row of
-        // mirrored points.
-        float passage = shipPassage();
-        float shipX = mix(0.43, 1.08, passage);
-        float passageAlpha = smoothstep(0.0, 0.08, passage) * (1.0 - smoothstep(0.92, 1.0, passage));
-        float acrossHull = (sceneX(screenUv.x) - shipX) / 0.040 + sin(screenUv.y * 260.0 + iTime * 1.5) * 0.06;
-        float across = 1.0 - smoothstep(0.55, 1.1, abs(acrossHull));
-        float streaks = smoothstep(0.25, 0.8, fbm(vec2(screenUv.x * 420.0, screenUv.y * 110.0 + iTime * 0.3)));
-        column += vec3(1.0, 0.50, 0.20) * across * (0.45 + 0.55 * streaks) * 0.55 * passageAlpha;
-        // The reference column is about one ship height deep; the faster
-        // falloff keeps it from flaring into a flame shape.
-        float columnFade = pow(1.0 - below, 2.2) * (0.78 + 0.22 * ripple);
-        background += column * columnFade * 0.55 * u_night;
-      }
-      return background;
+      return mix(background, color, fade);
     }
 
-    vec2 wavedx(vec2 position, vec2 direction, float frequency, float timeshift) {
-      float x = dot(direction, position) * frequency + timeshift;
-      float wave = exp(sin(x) - 1.0);
-      float dx = wave * cos(x);
-      return vec2(wave, -dx);
-    }
-
-    float getRipples(vec2 position) {
-      float sum = 0.0;
+    // A tap launches a short train of waves. Evaluate the slope directly
+    // on the undisturbed plane so the camera drift cannot drag the centre.
+    vec2 rippleSlope(vec2 position) {
+      vec2 slope = vec2(0.0);
       for (int i = 0; i < 8; i++) {
         if (i >= u_rippleCount) break;
         vec4 ripple = u_ripples[i];
         float age = iTime - ripple.z;
-        if (age < 0.0 || age > 10.0) continue;
-        float distanceFromRipple = length(position - ripple.xy);
-        float phase = distanceFromRipple * 4.0 - age * 3.2;
-        float envelope = exp(-0.45 * age) * exp(-distanceFromRipple * 0.16);
-        sum += ripple.w * envelope * smoothstep(0.0, 0.3, age) * sin(phase);
+        vec2 delta = (position - ripple.xy) / ripple.w;
+        float radius = length(delta);
+        float front = age * 2.2;
+        float offset = radius - front;
+        if (age < 0.0 || offset > 0.24 || offset < -1.3) continue;
+        float envelope = (1.0 - smoothstep(0.0, 0.24, offset))
+          * smoothstep(-1.3, 0.0, offset) * smoothstep(0.0, 0.09, age)
+          * (1.0 - smoothstep(1.0, 3.5, age)) / (1.0 + front * 0.68);
+        slope += delta / max(radius, 0.08) * sin(offset * 17.0) * envelope;
       }
-      return sum;
+      return slope * 0.31;
     }
 
     float wavePhaseAt(vec2 samplePosition, float waveTime) {
-      // The phase field's 0.055 scale means march steps and normal-tap
-      // offsets move it by well under a hundredth of a radian — computing
-      // it per wave evaluation burned an fbm and a sin ~27 times per pixel.
+      // The slow phase field is effectively constant across one march.
       vec2 phaseFlow = samplePosition * 0.055 + vec2(waveTime * 0.012, -waveTime * 0.009);
       float wavePhaseShift = (fbm(phaseFlow) - 0.5) * 1.25;
       wavePhaseShift += sin(dot(samplePosition, vec2(0.037, -0.051)) + waveTime * 0.015) * 0.16;
       return wavePhaseShift;
     }
 
-    float getWavesBaseAtTime(vec2 position, int iterations, float waveTime, float wavePhaseShift) {
-      // Directions are per-iteration constants uploaded from JS — the old
-      // per-call sin/cos/normalize chain rebuilt them 16 times per sample.
+    // Accumulate the height and its gradient together. Each wave drags
+    // the next sample, so the two columns of the Jacobian carry that
+    // displacement through the chain. Height-only marches skip this work.
+    vec3 waves(vec2 position, int iterations, float waveTime, float phaseShift, bool needSlope) {
       float frequency = 1.0;
-      float timeMultiplier = 2.0;
+      float speed = 2.0;
       float weight = 1.0;
-      float values = 0.0;
       float weights = 0.0;
+      vec3 sum = vec3(0.0);
+      mat2 jacobian = mat2(1.0);
       for (int i = 0; i < 16; i++) {
         if (i >= iterations) break;
-        vec2 direction = u_waveDirections[i];
-        vec2 result = wavedx(position, direction, frequency, waveTime * timeMultiplier + wavePhaseShift);
-        position += direction * result.y * weight * DRAG_MULT;
-        values += result.x * weight;
+        vec2 dir = u_waveDirections[i];
+        float phase = dot(dir, position) * frequency + waveTime * speed + phaseShift;
+        float sine = sin(phase);
+        float cosine = cos(phase);
+        float height = exp(sine - 1.0) * weight;
+        float slope = height * cosine;
+        sum.z += height;
+        if (needSlope) {
+          vec2 gradient = (dir * jacobian) * frequency;
+          sum.xy += gradient * slope;
+          vec2 drag = dir * (DRAG_MULT * height * (cosine * cosine - sine));
+          jacobian[0] -= drag * gradient.x;
+          jacobian[1] -= drag * gradient.y;
+        }
+        position -= dir * slope * DRAG_MULT;
         weights += weight;
-        weight = mix(weight, 0.0, 0.2);
+        weight *= 0.8;
         frequency *= 1.18;
-        timeMultiplier *= 1.07;
+        speed *= 1.07;
       }
-      float baseWaves = values / weights;
-      return baseWaves;
-    }
-
-    float getWavesBase(vec2 position, int iterations, float wavePhaseShift) {
-      return getWavesBaseAtTime(position, iterations, iTime, wavePhaseShift);
-    }
-
-    float getWaves(vec2 position, int iterations, float wavePhaseShift) {
-      return getWavesBase(position, iterations, wavePhaseShift) + getRipples(position);
+      return sum / weights;
     }
 
     float raymarchWater(vec3 start, vec3 ray, float depth, float wavePhaseShift) {
@@ -933,7 +855,7 @@
       float travel = 0.0;
       for (int i = 0; i < RAYMARCH_STEPS; i++) {
         vec3 position = start + ray * travel;
-        float height = getWavesBase(position.xz, ITERATIONS_RAYMARCH, wavePhaseShift) * depth - depth;
+        float height = waves(position.xz, ITERATIONS_RAYMARCH, iTime, wavePhaseShift, false).z * depth - depth;
         float gap = position.y - height;
         if (gap < 0.002) break;
         travel += gap / (0.36 - ray.y);
@@ -941,25 +863,8 @@
       return mix(meanHit, travel, resolve);
     }
 
-    vec3 normalAt(vec2 position, float epsilon, float depth, float wavePhaseShift) {
-      vec2 ex = vec2(epsilon, 0.0);
-      float height = getWaves(position.xy, ITERATIONS_NORMAL, wavePhaseShift) * depth;
-      vec3 center = vec3(position.x, height, position.y);
-      return normalize(cross(
-        center - vec3(position.x - epsilon, getWaves(position.xy - ex.xy, ITERATIONS_NORMAL, wavePhaseShift) * depth, position.y),
-        center - vec3(position.x, getWaves(position.xy + ex.yx, ITERATIONS_NORMAL, wavePhaseShift) * depth, position.y + epsilon)
-      ));
-    }
-
-    vec3 slowLightNormalAt(vec2 position, float epsilon, float depth, float waveTime) {
-      vec2 ex = vec2(epsilon, 0.0);
-      float wavePhaseShift = wavePhaseAt(position, waveTime);
-      float height = getWavesBaseAtTime(position.xy, 8, waveTime, wavePhaseShift) * depth;
-      vec3 center = vec3(position.x, height, position.y);
-      return normalize(cross(
-        center - vec3(position.x - epsilon, getWavesBaseAtTime(position.xy - ex.xy, 8, waveTime, wavePhaseShift) * depth, position.y),
-        center - vec3(position.x, getWavesBaseAtTime(position.xy + ex.yx, 8, waveTime, wavePhaseShift) * depth, position.y + epsilon)
-      ));
+    vec3 surfaceNormal(vec2 slope) {
+      return normalize(vec3(-slope.x, 1.0, -slope.y));
     }
 
     vec3 getRay(vec2 fragmentCoordinate) {
@@ -995,20 +900,7 @@
       vec2 outside = max(abs(screenUv - 0.5) - 0.5, 0.0);
       float coverage = 1.0 - smoothstep(0.0, 0.22, max(outside.x, outside.y));
       if (coverage > 0.0 && u_day_photo_ready > 0.5) {
-        color = mix(color, photoSkyColor(clamp(screenUv, 0.0, 1.0), detail), coverage * 0.96);
-      }
-
-      if (detail > 0.5 && u_day_photo_ready < 0.5 && screenUv.x >= 0.0 && screenUv.x <= 1.0 && screenUv.y >= 0.42 && screenUv.y <= 1.0) {
-        float sceneUvX = sceneX(screenUv.x);
-        vec2 broadUv = vec2(sceneUvX * 2.35 + iTime * 0.0016, screenUv.y * 5.4);
-        float broad = fbm(broadUv);
-        vec2 wispUv = vec2(sceneUvX * 6.8 - iTime * 0.0022 + broad * 0.75, screenUv.y * 16.0);
-        float wisps = fbm(wispUv) * 0.72 + fbm(wispUv * vec2(0.48, 0.72) + vec2(3.7, -1.4)) * 0.28;
-        float clouds = smoothstep(0.49, 0.64, wisps);
-        float cloudBand = smoothstep(0.53, 0.64, screenUv.y) * (1.0 - smoothstep(0.87, 0.97, screenUv.y));
-        float cloudTaper = smoothstep(0.03, 0.16, sceneUvX) * (1.0 - smoothstep(0.72, 0.96, sceneUvX));
-        clouds *= cloudBand * cloudTaper;
-        color = mix(color, vec3(0.86, 0.93, 0.97), clouds * 0.26);
+        color = mix(color, photoSkyColor(clamp(screenUv, 0.0, 1.0)), coverage * 0.96);
       }
 
       // Apply the same source once, after either sky and its clouds.
@@ -1036,8 +928,7 @@
         // the sky is one flat gradient from ridge to zenith.
         float sceneUvX = sceneX(screenUv.x);
         float domeRise = exp(-max(screenUv.y - 0.40, 0.0) * 7.5);
-        float domes = exp(-pow((sceneUvX - 0.20) / 0.20, 2.0))
-          + exp(-pow((sceneUvX - 0.53) / 0.10, 2.0)) * 0.45;
+        float domes = townCluster(sceneUvX, 0.20, 0.20) + townCluster(sceneUvX, 0.53, 0.10) * 0.45;
         color += vec3(0.020, 0.015, 0.010) * domes * domeRise;
         // A gibbous moon opposite the day scene's sunrise. It hangs high on
         // the right so its glade lands on open water instead of the ridge.
@@ -1104,8 +995,10 @@
           vec3 skyPhoto = texture2D(u_day_photo, dayPhotoUv(screenUv)).rgb;
           float cirrus = (1.0 - smoothstep(0.08, 0.32, skyPhoto.b - skyPhoto.r))
             * smoothstep(0.55, 0.85, screenUv.y) * u_day_photo_ready;
+          float veil = cloudVeil(screenUv);
           color += vec3(0.020, 0.025, 0.036) * cirrus * (0.28 + moonWash);
-          starField *= 1.0 - cirrus * 0.6;
+          color += vec3(0.045, 0.050, 0.067) * veil * (0.16 + 1.25 * moonWash + domes * domeRise);
+          starField *= (1.0 - cirrus * 0.6) * (1.0 - veil * 0.74);
           color += starField * mix(1.0, 0.20, moonWash);
         }
       }
@@ -1141,31 +1034,22 @@
       return pow(clamp(second * (numerator / denominator), 0.0, 1.0), vec3(1.0 / 2.2));
     }
 
-    void mainImage(out vec4 fragmentColor, vec2 fragmentCoordinate) {
-      vec2 screenUv = fragmentCoordinate / iResolution;
-      float mountains = mountainMask(screenUv);
-      if (mountains > 0.001) {
-        vec3 landscape = compositeCruiseShip(screenUv, mountainColor(screenUv));
-        vec3 mountainComposite = landscape;
-        if (mountains < 0.999) {
-          vec3 edgeRay = getRay(fragmentCoordinate);
-          vec3 edgeSky = compositeCruiseShip(screenUv, skyColor(edgeRay, 1.0));
-          mountainComposite = mix(edgeSky, landscape, mountains);
-        }
-        // Lens scatter is local to the source and preserves slope detail.
-        float glare = sunGlare(screenUv) * (1.0 - u_night);
-        mountainComposite += vec3(0.52, 0.36, 0.19) * glare * 0.30;
-        float mountainLift = 1.0 + 0.13 * sunProgress() * (1.0 - u_night);
-        fragmentColor = vec4(acesTonemap(mountainComposite * 1.25 * mountainLift), 1.0);
-        return;
-      }
-
-      vec3 ray = getRay(fragmentCoordinate);
+    // RGB is unexposed light, alpha is the exposure for this surface.
+    // Composite the ship and tone map once, including at the ridge edge.
+    vec4 sceneRadiance(vec2 screenUv, vec3 ray) {
+      float daylight = 1.0 - u_night;
+      float lift = 1.0 + 0.13 * sunProgress() * daylight;
       if (ray.y >= 0.0) {
-        vec3 sky = compositeCruiseShip(screenUv, skyColor(ray, 1.0));
-        float skyLift = 1.0 + 0.10 * sunProgress() * (1.0 - u_night);
-        fragmentColor = vec4(acesTonemap(sky * mix(1.28, 2.0, u_night) * skyLift), 1.0);
-        return;
+        float mountains = mountainMask(screenUv);
+        vec3 sky = vec3(0.0);
+        if (mountains < 0.999) sky = skyColor(ray, 1.0);
+        if (mountains <= 0.001) {
+          float skyLift = 1.0 + 0.10 * sunProgress() * daylight;
+          return vec4(sky, mix(1.28, 2.0, u_night) * skyLift);
+        }
+        vec3 landscape = mix(sky, mountainColor(screenUv), mountains);
+        landscape += vec3(0.52, 0.36, 0.19) * sunGlare(screenUv) * daylight * 0.30;
+        return vec4(landscape, 1.25 * lift);
       }
 
       vec3 origin = vec3(iTime * 0.2, CAMERA_HEIGHT, 1.0);
@@ -1177,8 +1061,10 @@
       vec3 waterPosition = origin + ray * distanceToWater;
       float horizonProximity = 1.0 - smoothstep(0.0, 0.035, 0.395 - screenUv.y);
 
-      float epsilon = max(0.008, distanceToWater * 0.0028);
-      vec3 normal = normalAt(waterPosition.xz, epsilon, waveDepth, wavePhaseShift);
+      vec2 slope = waves(waterPosition.xz, ITERATIONS_NORMAL, iTime, wavePhaseShift, true).xy;
+      vec2 disturbance = vec2(0.0);
+      if (u_rippleCount > 0) disturbance = rippleSlope(ray.xz * highHit);
+      vec3 normal = surfaceNormal(slope * waveDepth + disturbance);
       float distanceFlatten = 0.8 * min(1.0, sqrt(distanceToWater * 0.01) * 1.1);
       distanceFlatten = max(distanceFlatten, horizonProximity * 0.95);
       // Small wind ripples break up the broad swells. Fade their shortest
@@ -1241,18 +1127,22 @@
       // Beyond this band even the highest beacon is out of reach.
       if (u_night > 0.001 && belowShore < 0.18) {
         vec2 lightWavePosition = waterPosition.xz - vec2(iTime * 0.2, 0.0);
-        float lightEpsilon = max(0.035, distanceToWater * 0.009);
-        vec3 lightNormal = slowLightNormalAt(lightWavePosition, lightEpsilon, waveDepth, iTime * 0.14);
+        float lightTime = iTime * 0.14;
+        float lightPhase = wavePhaseAt(lightWavePosition, lightTime);
+        vec2 lightSlope = waves(lightWavePosition, 8, lightTime, lightPhase, true).xy;
+        vec3 lightNormal = surfaceNormal(lightSlope * waveDepth + disturbance);
         lightNormal = normalize(mix(lightNormal, vec3(0.0, 1.0, 0.0), 0.91));
         vec3 lightReflectionDirection = normalize(reflect(ray, lightNormal));
         lightReflectionDirection.y = abs(lightReflectionDirection.y);
         vec2 lightScreen = dirToScreenUV(lightReflectionDirection);
         if (lightScreen.x >= 0.0 && lightScreen.x <= 1.0 && lightScreen.y >= 0.0 && lightScreen.y <= 1.0) {
-          vec2 blurStep = vec2(1.9 / iResolution.x, 0.0);
-          vec3 reflectedLights = mountainLightColor(lightScreen) * 0.50;
-          reflectedLights += mountainLightColor(lightScreen - blurStep) * 0.25;
-          reflectedLights += mountainLightColor(lightScreen + blurStep) * 0.25;
-          reflection += reflectedLights * 1.2;
+          if (lightScreen.y < 0.53) {
+            vec2 blurStep = vec2(1.9 / iResolution.x, 0.0);
+            vec3 reflectedLights = mountainLightColor(lightScreen) * 0.50;
+            reflectedLights += mountainLightColor(lightScreen - blurStep) * 0.25;
+            reflectedLights += mountainLightColor(lightScreen + blurStep) * 0.25;
+            reflection += reflectedLights * 1.2;
+          }
 
           // Long streaked columns under the towns, as in the reference night
           // photo. The mirror above only reaches a few rows below the shore
@@ -1344,6 +1234,9 @@
         vec3(0.016, 0.019, 0.030), u_night);
       color = mix(color, fogColor, fogAmount);
       color += moonGlitter * (1.0 - fogAmount * 0.55);
+      // The skyward faces of the ripple train catch a trace of silver.
+      color += vec3(0.12, 0.16, 0.24) * max(0.0, -disturbance.y)
+        * u_night * (1.0 - fogAmount);
 
       // Open-sea horizon after dark: grazing water mirrors the sky, so the
       // last rows blend up to the sky's own horizon tone instead of meeting
@@ -1386,9 +1279,7 @@
       // Light falls off toward the viewer where the water reflects less
       // of the sky. Keep the foreground quiet behind the corner links.
       color *= mix(0.64, 1.0, smoothstep(0.0, 0.13, screenUv.y));
-      color = compositeCruiseShip(screenUv, color);
-      float waterLift = 1.0 + 0.13 * sunProgress() * (1.0 - u_night);
-      fragmentColor = vec4(acesTonemap(color * mix(1.12, 1.9, u_night) * waterLift), 1.0);
+      return vec4(color, mix(1.12, 1.9, u_night) * lift);
     }
 
     float gaussian(float value, float mean, float deviation) {
@@ -1420,9 +1311,10 @@
     }
 
     void main() {
-      vec4 sceneColor;
-      mainImage(sceneColor, gl_FragCoord.xy);
-      gl_FragColor = vec4(filmGrade(sceneColor.rgb, gl_FragCoord.xy), 1.0);
+      vec2 uv = gl_FragCoord.xy / iResolution;
+      vec4 scene = sceneRadiance(uv, getRay(gl_FragCoord.xy));
+      vec3 color = compositeCruiseShip(uv, scene.rgb);
+      gl_FragColor = vec4(filmGrade(acesTonemap(color * scene.a), gl_FragCoord.xy), 1.0);
     }
   `;
 
@@ -2312,18 +2204,22 @@
   var ripples = [];
   var maxRipples = 8;
 
-  function rippleUniforms() {
-    var values = new Float32Array(maxRipples * 4);
+  var rippleValues = new Float32Array(maxRipples * 4);
+
+  function uploadRipples(sceneTime) {
+    while (ripples.length && sceneTime - ripples[0].time >= 3.5) ripples.shift();
+    gl.uniform1i(oceanRippleCount, ripples.length);
+    if (!ripples.length) return;
     for (var index = 0; index < ripples.length; index++) {
-      values[index * 4] = ripples[index].x;
-      values[index * 4 + 1] = ripples[index].z;
-      values[index * 4 + 2] = ripples[index].time;
-      values[index * 4 + 3] = ripples[index].amplitude;
+      rippleValues[index * 4] = ripples[index].x;
+      rippleValues[index * 4 + 1] = ripples[index].z;
+      rippleValues[index * 4 + 2] = ripples[index].time;
+      rippleValues[index * 4 + 3] = ripples[index].scale;
     }
-    return values;
+    gl.uniform4fv(oceanRipples, rippleValues);
   }
 
-  function screenToWater(clientX, clientY, time) {
+  function screenToWater(clientX, clientY) {
     var bounds = canvas.getBoundingClientRect();
     var x = ((clientX - bounds.left) / bounds.width) * 2 - 1;
     var y = -(((clientY - bounds.top) / bounds.height) * 2 - 1);
@@ -2342,8 +2238,10 @@
     if (rotatedY >= 0) return null;
     var distance = -CAMERA_HEIGHT_JS / rotatedY;
     return {
-      x: time * 0.2 + rayX * distance,
-      z: 1.0 + rotatedZ * distance
+      x: rayX * distance,
+      z: rotatedZ * distance,
+      // Keep nearby taps compact and distant ones large enough to see.
+      scale: Math.min(3, distance / 6)
     };
   }
 
@@ -2384,10 +2282,10 @@
       if (window.varyvodaTheme) window.varyvodaTheme.toggle();
       return;
     }
-    if (!animationEligible()) return;
-    var hit = screenToWater(event.clientX, event.clientY, time);
+    if (!animationEligible() || !isSceneSurfaceTarget(event.target) || event.button !== 0) return;
+    var hit = screenToWater(event.clientX, event.clientY);
     if (!hit) return;
-    ripples.push({ x: hit.x, z: hit.z, time: time, amplitude: 0.18 });
+    ripples.push({ x: hit.x, z: hit.z, time: time, scale: hit.scale });
     if (ripples.length > maxRipples) ripples.shift();
   }, { passive: true });
 
@@ -2560,8 +2458,7 @@
     gl.bindTexture(gl.TEXTURE_2D, starFieldTexture);
     gl.uniform1i(oceanStarField, 5);
     gl.uniform2fv(oceanWaveDirections, waveDirections);
-    gl.uniform4fv(oceanRipples, rippleUniforms());
-    gl.uniform1i(oceanRippleCount, ripples.length);
+    uploadRipples(sceneTime);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     canvas.classList.add("shader-ready");
